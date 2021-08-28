@@ -8,7 +8,7 @@ Athena Tables:
 
 > The finale export and historical files that create this table can be found in the _S3 bucket s3://finale-reports-bucket-prod/Finale Overwrite/_. 
 
->[Apache Hive OpenCSVSerDe](https://docs.aws.amazon.com/athena/latest/ug/csv-serde.html) was used to merge and parse the files in the S3 bucket and create the [orders_historical_finale](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/All%20Orders%202017%20to%20Present%20Pipeline/2_Create%20Table/1_create_orders_historical_finale.txt) table in Athena. All field types must be listed as strings when creating a table using [OpenCSVSerDe](https://docs.aws.amazon.com/athena/latest/ug/serde-about.html). 
+>[Apache Hive OpenCSVSerDe](https://docs.aws.amazon.com/athena/latest/ug/csv-serde.html) was used to merge and parse the files in the S3 bucket and is part of the create table query in Athena. _All field types must be listed as strings when creating a table using [OpenCSVSerDe](https://docs.aws.amazon.com/athena/latest/ug/serde-about.html)._ 
 
 * [orders_historical_finale_date](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/All%20Orders%202017%20to%20Present%20Pipeline/2_Create%20Table/2_create_orders_historical_finale_date.txt)
 * [orders_historical_finale_timestamp](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/All%20Orders%202017%20to%20Present%20Pipeline/2_Create%20Table/3_create_orders_historical_finale_timestamp.txt)
