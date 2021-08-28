@@ -1,5 +1,3 @@
-[Back to Athena ETL Pipeline Overview](https://github.com/Dispensary-of-Hope/athena-queries/wiki/Home)
-
 Queries in this pipeline are primarily referenced in the network expansion and account management reports. 
 
 Tables in Athena include:
