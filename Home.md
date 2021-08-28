@@ -14,7 +14,7 @@ ETL Pipelines include
 * [Elsevier GSD](https://github.com/Dispensary-of-Hope/athena-queries/wiki/Elsevier-GSD) 
 * [Customer Reports](https://github.com/Dispensary-of-Hope/athena-queries/wiki/Customer-Reports)
 * [BundleB2B Orders and Products](https://github.com/Dispensary-of-Hope/athena-queries/wiki/BundleB2B-Orders-and-Products)
-* [IQVIA Target List Primary]((https://github.com/Dispensary-of-Hope/athena-queries/wiki/IQVIA-Target-List-Primary) 
+* [IQVIA Target List Primary](https://github.com/Dispensary-of-Hope/athena-queries/wiki/IQVIA-Target-List-Primary) 
 
 
 
