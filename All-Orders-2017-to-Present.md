@@ -6,7 +6,7 @@ Athena Tables:
 
 > Fields listed in this table after 'insulin' are historical reference values and are not included in the new data. These fields will eventually be removed once no longer needed for reference.
 
-> The finale export and historical files that create this table can be found in the _S3 bucket s3://finale-reports-bucket-prod/Finale Overwrite/_. 
+> The finale export and historical files that create this table can be found in the S3 bucket - **s3://finale-reports-bucket-prod/Finale Overwrite/. **
 
 >[Apache Hive OpenCSVSerDe](https://docs.aws.amazon.com/athena/latest/ug/csv-serde.html) was used to merge and parse the files in the S3 bucket and is part of the create table query in Athena. _All field types must be listed as strings when creating a table using [OpenCSVSerDe](https://docs.aws.amazon.com/athena/latest/ug/serde-about.html)._ 
 
