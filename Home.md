@@ -13,7 +13,7 @@ ETL Pipelines include
 * Finale Inventory
 * Elsevier GSD
 * Customer Reports
-* BundleB2B Orders and Products
+* [BundleB2B Orders and Products](https://github.com/Dispensary-of-Hope/athena-queries/wiki/BundleB2B-Orders-and-Products)
 * IQVIA Target List Primary 
 
 
