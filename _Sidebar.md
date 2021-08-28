@@ -1,2 +1,2 @@
-[Athena ETL Pipeline Overview](https://github.com/Dispensary-of-Hope/athena-queries/wiki/Athena-ETL-Pipeline-Overview)
+[Athena ETL Pipeline Overview](https://github.com/Dispensary-of-Hope/athena-queries/wiki/Home)
 * [All Orders 2017 to Present](https://github.com/Dispensary-of-Hope/athena-queries/wiki/All-Orders-2017-to-Present)
