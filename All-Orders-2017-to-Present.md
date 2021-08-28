@@ -2,7 +2,7 @@
 
 Athena Tables:
 * [orders_historical_finale](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/All%20Orders%202017%20to%20Present%20Pipeline/2_Create%20Table/1_create_orders_historical_finale.txt)
-> Creates table that merges historical files with a finale export **showing both distribution (sales) and receiving (purchase) orders** on or after 1/1/2017.
+> Creates table that merges historical files with a finale export **showing both distribution/sales and receiving/purchase orders** on or after 1/1/2017.
 
 > Fields listed in this table after 'insulin' are historical reference values and are not included in the new data. These fields will eventually be removed once no longer needed for reference.
 
