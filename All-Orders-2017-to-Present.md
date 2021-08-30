@@ -1,4 +1,4 @@
-All tables in this pipeline show **both distribution/sales and receiving/purchase orders** on or after 1/1/2017. Fields listed in these tables after 'insulin' are historical reference values and **are not included** in the new data. These fields will eventually be removed once no longer needed for reference.
+Tables in this pipeline show **both distribution/sales and receiving/purchase orders** on or after 1/1/2017. Fields listed in these tables after 'insulin' are historical reference values and **are not included** in the new data. These fields will eventually be removed once no longer needed for reference.
 
 Tables in Athena:
 
