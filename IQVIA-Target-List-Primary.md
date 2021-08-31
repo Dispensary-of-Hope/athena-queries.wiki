@@ -1,2 +1,2 @@
-[Back to Athena ETL Pipeline Overview](https://github.com/Dispensary-of-Hope/athena-queries/wiki/Home)
-IQVIA Target List Primary
+Tables in Athena:
+* [iqvia_target_primary](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/IQVIA%20Target%20Primary%20Pipeline/2_Create%20Table/create_iqvia_target_primary.txt)
