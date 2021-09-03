@@ -1,5 +1,7 @@
 [Elsevier Gold Standard](https://github.com/Dispensary-of-Hope/doh-documentation/blob/c2762742574326ed641cac29fdb657b27ceb4d61/Elsevier/ServiceAPI-Docs/GSDD5_Overview.pdf) is a drug information database referenced primarily for product, package, pricing, and drug class information. It is the central source of drug information used in BigCommerce, AWS Athena, and Finale Inventory. 
 
+See the [Elsevier Product ERD](https://github.com/Dispensary-of-Hope/doh-documentation/blob/c2762742574326ed641cac29fdb657b27ceb4d61/Elsevier/ServiceAPI-Docs/ERDs/Product_Export_Flat_File.pdf) and [Elsevier Product API](https://github.com/Dispensary-of-Hope/doh-documentation/blob/c2762742574326ed641cac29fdb657b27ceb4d61/Elsevier/ServiceAPI-Docs/API_Docs/GSDD5_API_ProductPkgListDetail.pdf) for more details.
+
 # Tables & Views in Athena:
 Creates tables found in S3 bucket - **[s3://elsevier-exports/exports-folder/](https://s3.console.aws.amazon.com/s3/buckets/elsevier-exports?region=us-east-1&prefix=exports-folder/&showversions=false)**
 > [brand_generic_status](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Elsevier%20GSD%20Pipeline/2_Create%20Table/1_create_brand_generic_status.txt)
@@ -14,19 +16,40 @@ Creates tables found in S3 bucket - **[s3://elsevier-exports/exports-folder/](ht
 >[ncpdp_unit](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Elsevier%20GSD%20Pipeline/2_Create%20Table/3_Create_ncpdp_unit.txt)
 > * Creates table that shows the unit value for each product (gm = gram, mL = milliliter, ea = each).  
 > * Ncpdp_unit can be joined to ncpdpbillingunitid in the [package](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Elsevier%20GSD%20Pipeline/2_Create%20Table/4_Create_package.txt) table.
-* [package](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Elsevier%20GSD%20Pipeline/2_Create%20Table/4_Create_package.txt)
-* [package_ssms](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Elsevier%20GSD%20Pipeline/2_Create%20Table/5_Create_package_ssms.txt)
-* [price_type](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Elsevier%20GSD%20Pipeline/2_Create%20Table/6_create_price_type.txt)
-* [price_year](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Elsevier%20GSD%20Pipeline/2_Create%20Table/7_Create_price_year.txt)
-* [product](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Elsevier%20GSD%20Pipeline/2_Create%20Table/8_create_product.txt)
-* [product_ssms](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Elsevier%20GSD%20Pipeline/2_Create%20Table/9_create_product_ssms.txt)
-* [therapeutic_concept](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Elsevier%20GSD%20Pipeline/2_Create%20Table/10_create_therapeutic_concept.txt)
-* [therapeutic_concept_tree](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Elsevier%20GSD%20Pipeline/2_Create%20Table/11_create_therapeutic_concept_tree.txt)
-* [therapeutic_concept_tree_denorm](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Elsevier%20GSD%20Pipeline/2_Create%20Table/12_create_therapeutic_concept_tree_denorm.txt)
-* [therapeutic_concept_tree_specific_product](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Elsevier%20GSD%20Pipeline/2_Create%20Table/13_create_therapeutic_concept_tree_specific_product.txt)
-* [prod_elsevier_1](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Elsevier%20GSD%20Pipeline/2_Create%20Table/14_prod_elsevier_1_8.4.21.txt)
-* [prod_elsevier_2_aggregate_drugclass](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Elsevier%20GSD%20Pipeline/2_Create%20Table/15_prod_elsevier_2_aggregate_drugclass_8.4.21.txt)
-* [view_elsevier_drugclass_convert](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Elsevier%20GSD%20Pipeline/2_Create%20Table/16_prod_elsevier_3_drugclass_convert_8.4.21.txt)
+>
+> [package](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Elsevier%20GSD%20Pipeline/2_Create%20Table/4_Create_package.txt)
+> * Creates table that shows all package information for each product by NDC11.
+> * Productid can be joined to the same field in the [product](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Elsevier%20GSD%20Pipeline/2_Create%20Table/8_create_product.txt) table.
+>
+> [package_ssms](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Elsevier%20GSD%20Pipeline/2_Create%20Table/5_Create_package_ssms.txt)
+> * Creates a bridge table that links product and package information to drug class data through the specificproductid field
+> * Packageid can be joined to the same field in the [package](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Elsevier%20GSD%20Pipeline/2_Create%20Table/4_Create_package.txt) table.
+> * See the [Elsevier Product ERD](https://github.com/Dispensary-of-Hope/doh-documentation/blob/c2762742574326ed641cac29fdb657b27ceb4d61/Elsevier/ServiceAPI-Docs/ERDs/Product_Export_Flat_File.pdf) for details on how to join to specificproductid.
+>
+> [price_type](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Elsevier%20GSD%20Pipeline/2_Create%20Table/6_create_price_type.txt)
+> * Creates a table that shows various drug pricing models and each associated pricetypeid.
+> * DoH uses the Wholesale Acquisition Cost (WAC) in most reporting.
+> * Pricetypeid can be joined to the same field in the [price_year](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Elsevier%20GSD%20Pipeline/2_Create%20Table/7_Create_price_year.txt) table.
+> [price_year](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Elsevier%20GSD%20Pipeline/2_Create%20Table/7_Create_price_year.txt)
+>
+> [product](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Elsevier%20GSD%20Pipeline/2_Create%20Table/8_create_product.txt)
+>
+> [product_ssms](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Elsevier%20GSD%20Pipeline/2_Create%20Table/9_create_product_ssms.txt)
+>
+> [therapeutic_concept](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Elsevier%20GSD%20Pipeline/2_Create%20Table/10_create_therapeutic_concept.txt)
+>
+> [therapeutic_concept_tree](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Elsevier%20GSD%20Pipeline/2_Create%20Table/11_create_therapeutic_concept_tree.txt)
+>
+> [therapeutic_concept_tree_denorm](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Elsevier%20GSD%20Pipeline/2_Create%20Table/12_create_therapeutic_concept_tree_denorm.txt)
+>
+> [therapeutic_concept_tree_specific_product](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Elsevier%20GSD%20Pipeline/2_Create%20Table/13_create_therapeutic_concept_tree_specific_product.txt)
+
+Creates a series of tables and views that show product, package, pricing, and drug class information.
+> [prod_elsevier_1](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Elsevier%20GSD%20Pipeline/2_Create%20Table/14_prod_elsevier_1_8.4.21.txt)
+>
+> [prod_elsevier_2_aggregate_drugclass](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Elsevier%20GSD%20Pipeline/2_Create%20Table/15_prod_elsevier_2_aggregate_drugclass_8.4.21.txt)
+>
+> [view_elsevier_drugclass_convert](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Elsevier%20GSD%20Pipeline/2_Create%20Table/16_prod_elsevier_3_drugclass_convert_8.4.21.txt)
 
 # Step Functions & Lambdas
 
