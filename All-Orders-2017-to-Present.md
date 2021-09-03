@@ -15,3 +15,12 @@ Tables in Athena:
 
 [view_orders_finale_historical](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/All%20Orders%202017%20to%20Present%20Pipeline/2_Create%20Table/4_view_orders_finale_historical.txt)
 > * Creates view from [orders_historical_finale_timestamp](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/All%20Orders%202017%20to%20Present%20Pipeline/2_Create%20Table/3_create_orders_historical_finale_timestamp.txt) for reference and casts total_units to bigint
+
+Lambdas:
+Step Function: Refresh_Finale_Orders_Production
+[refresh_drop_finale_orders_production](https://github.com/Dispensary-of-Hope/aws-lambdas/blob/419c83fe4f4bb1d4ac1c4d9ed82c840ffa739911/etl-lambdas/refresh_drop_finale_orders.py)
+> * Drops all tables listed above 
+[refresh_create_finale_orders_tables_production](https://github.com/Dispensary-of-Hope/aws-lambdas/blob/419c83fe4f4bb1d4ac1c4d9ed82c840ffa739911/etl-lambdas/refresh_create_finale_orders_table.py)
+> * Creates all tables listed above
+[refresh_create_finale_orders_view_production](https://github.com/Dispensary-of-Hope/aws-lambdas/blob/419c83fe4f4bb1d4ac1c4d9ed82c840ffa739911/etl-lambdas/refresh_create_finale_orders_view.py)
+> * Creates all views listed above
