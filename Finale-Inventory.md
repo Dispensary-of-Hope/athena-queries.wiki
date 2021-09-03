@@ -5,7 +5,7 @@ Tables and views in this pipeline reference data from Finale Inventory.
 > Creates a table that shows stock location, on order purchases, and inventory amounts per [NDC11](https://en.wikipedia.org/wiki/National_Drug_Code) and Lot_ID. Multiple of the same NDC may be listed but each should have a different Lot_ID and sublocation. The combination of NDC and Lot_ID will provide the lowest level of granularity when joining to finale_inventory.
  
 > * quantity_on_hand_units represents the total number of package units in stock
-> * available_to_promise_units represents the total number of package units in stock after considering what is on order but not shipped
+> * available_to_promise_units represents the total number of package units in stock after subtracting what is on order but not shipped
 > * purchase_order_quantity represents the total number of package units that are on order to be received as donations
 > * sublocation shows where each product is stored in the Distribution Center or at Cardinal
 > * NDC11 stands for National Drug Code and is a unique product identifier that represents the drug name, strength, dosage form, manufacturer, and package size.
