@@ -32,4 +32,4 @@ Step function [Refresh_Finale_Orders_Production](https://console.aws.amazon.com/
 > * Creates all tables listed above
 >
  3.  [refresh_create_finale_orders_view_production](https://github.com/Dispensary-of-Hope/aws-lambdas/blob/419c83fe4f4bb1d4ac1c4d9ed82c840ffa739911/etl-lambdas/refresh_create_finale_orders_view.py)
-> * Creates all views listed above
+> * Creates or replaces all views listed above
