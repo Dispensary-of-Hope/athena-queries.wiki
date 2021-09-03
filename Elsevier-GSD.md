@@ -46,20 +46,33 @@ Creates tables found in S3 bucket - **[s3://elsevier-exports/exports-folder/](ht
 > * See the [Elsevier Product ERD](https://github.com/Dispensary-of-Hope/doh-documentation/blob/c2762742574326ed641cac29fdb657b27ceb4d61/Elsevier/ServiceAPI-Docs/ERDs/Product_Export_Flat_File.pdf) for details on how to join to specificproductid.
 >
 > [therapeutic_concept](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Elsevier%20GSD%20Pipeline/2_Create%20Table/10_create_therapeutic_concept.txt)
-> Creates table that shows all drug classes and therapeuticconceptid combinations.
-> There are 6 tiers of drug classes within this table. Recursive joining is necessary to accurately pull each tier. See the [Elsevier Product ERD](https://github.com/Dispensary-of-Hope/doh-documentation/blob/c2762742574326ed641cac29fdb657b27ceb4d61/Elsevier/ServiceAPI-Docs/ERDs/Product_Export_Flat_File.pdf) for details on how to join.
+> * Creates table that shows all drug classes and therapeuticconceptid combinations.
+> * Therapeuticconceptid can be joined to the same field in [therapeutic_concept_tree_denorm](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Elsevier%20GSD%20Pipeline/2_Create%20Table/12_create_therapeutic_concept_tree_denorm.txt). 
+> * There are 6 tiers of drug classes and recursive joining is necessary to accurately pull each tier. 
+> * See the [Elsevier Product ERD](https://github.com/Dispensary-of-Hope/doh-documentation/blob/c2762742574326ed641cac29fdb657b27ceb4d61/Elsevier/ServiceAPI-Docs/ERDs/Product_Export_Flat_File.pdf) for details on how to join.
 >
 > [therapeutic_concept_tree](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Elsevier%20GSD%20Pipeline/2_Create%20Table/11_create_therapeutic_concept_tree.txt)
+> * Bridge table used to link specific product information to drug class.
+> * See the [Elsevier Product ERD](https://github.com/Dispensary-of-Hope/doh-documentation/blob/c2762742574326ed641cac29fdb657b27ceb4d61/Elsevier/ServiceAPI-Docs/ERDs/Product_Export_Flat_File.pdf) for details on how to join.
 >
 > [therapeutic_concept_tree_denorm](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Elsevier%20GSD%20Pipeline/2_Create%20Table/12_create_therapeutic_concept_tree_denorm.txt)
+> * Creates table that shows therapeuticconceptid values for each drug class tier. 
+> * There are 6 tiers of drug classes and recursive joining is necessary to accurately pull each tier. 
+> * See the [Elsevier Product ERD](https://github.com/Dispensary-of-Hope/doh-documentation/blob/c2762742574326ed641cac29fdb657b27ceb4d61/Elsevier/ServiceAPI-Docs/ERDs/Product_Export_Flat_File.pdf) for details on how to join.
 >
 > [therapeutic_concept_tree_specific_product](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Elsevier%20GSD%20Pipeline/2_Create%20Table/13_create_therapeutic_concept_tree_specific_product.txt)
+> * Bridge table used to link specific product information to drug class. 
+> * See the [Elsevier Product ERD](https://github.com/Dispensary-of-Hope/doh-documentation/blob/c2762742574326ed641cac29fdb657b27ceb4d61/Elsevier/ServiceAPI-Docs/ERDs/Product_Export_Flat_File.pdf) for details on how to join.
 
 Creates a series of tables and views that show product, package, pricing, and drug class information.
 > [prod_elsevier_1](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Elsevier%20GSD%20Pipeline/2_Create%20Table/14_prod_elsevier_1_8.4.21.txt)
+> * Creates first table in pipeline that pulls in product, package, drug class, and pricing information per NDC.
 >
 > [prod_elsevier_2_aggregate_drugclass](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Elsevier%20GSD%20Pipeline/2_Create%20Table/15_prod_elsevier_2_aggregate_drugclass_8.4.21.txt)
->
+> * Creates table that pulls product, package, drug class, and pricing info from [prod_elsevier_1](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Elsevier%20GSD%20Pipeline/2_Create%20Table/14_prod_elsevier_1_8.4.21.txt)
+> * An array is used to combines multiple drug classes and map back to one drug class per NDC. This prevent duplicates for NDCs that fall under multiple drug class categories.
+> * This table excludes NDCs that are off the market.
+
 > [view_elsevier_drugclass_convert](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Elsevier%20GSD%20Pipeline/2_Create%20Table/16_prod_elsevier_3_drugclass_convert_8.4.21.txt)
 
 # Step Functions & Lambdas
