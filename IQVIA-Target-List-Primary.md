@@ -1,2 +1,6 @@
-Tables in Athena:
+Tables in this pipeline reference target list and charitable formulary data pulled from [IQVIA SMART NSP - US Edition](https://github.com/Dispensary-of-Hope/doh-documentation/blob/745040f1fa19f4831172c2e3183b025a70ad6b6a/IQVIA%20Documentation/SMART%20US%20Edition%20UserGuide_2019.pdf). After this data is manually updated with the current primary list, it is uploaded to the S3 bucket **s3://iqviatables/target_primary_lists/**. This S3 bucket contains an additional file that shows product information for NDCs that do not exist in Elsevier but that we have received previously. The data from the two .csv files are combined in the create table query
+
+IQVIA SMART is a database showing manufacturer sales data for each NDC currently on the market. The target list is mapped to each base drug name, strength, and dosage form in the IQVIA SMART portal. This list is exported quarterly and NDCs are manually updated to reflect the current primary list.    
+
+# Tables in Athena:
 * [iqvia_target_primary](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/IQVIA%20Target%20Primary%20Pipeline/2_Create%20Table/create_iqvia_target_primary.txt)
