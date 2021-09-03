@@ -3,8 +3,7 @@ Tables and views in this pipeline reference data from Finale Inventory.
 # Tables & Views in Athena
 [finale_inventory](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Finale%20Inventory%20Pipeline/2_Create%20Table/2_create_finale_inventory_prod_8.4.21.txt)
 
-Creates a table that shows stock location, on order purchases, and inventory amounts per [NDC11](https://en.wikipedia.org/wiki/National_Drug_Code) and Lot_ID. Multiple of the same NDC may be listed but each should have a different Lot_ID and sublocation. The combination of NDC and Lot_ID will provide the lowest level of granularity when joining to finale_inventory.
- 
+> Creates a table that shows stock location, on order purchases, and inventory amounts per [NDC11](https://en.wikipedia.org/wiki/National_Drug_Code) and Lot_ID. Multiple of the same NDC may be listed but each should have a different Lot_ID and sublocation. The combination of NDC and Lot_ID will provide the lowest level of granularity when joining to finale_inventory.
 > * quantity_on_hand_units represents the total number of package units in stock
 > * available_to_promise_units represents the total number of package units in stock after subtracting what is on order but not shipped
 > * purchase_order_quantity represents the total number of package units that are on order to be received as donations
@@ -14,7 +13,7 @@ Creates a table that shows stock location, on order purchases, and inventory amo
 
 [view_inventory_master](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Finale%20Inventory%20Pipeline/2_Create%20Table/3_create_view_inventory_master_8.16.21.txt)
 
-Creates a view that shows product, package, pricing, inventory, manufacturer, target list, and charitable formulary information for products we currently have in stock or that we have received previously. 
+> Creates a view that shows product, package, pricing, inventory, manufacturer, target list, and charitable formulary information for products we currently have in stock or that we have received previously. 
 > * Pulls data from orders_historical_finale_timestamp and finale_inventory to show all possible lot_id and product_id combinations that we either currently have in stock or have received in the past.
 > * Product, package, and pricing information are pulled from Elsevier tables ([please see query](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Finale%20Inventory%20Pipeline/2_Create%20Table/3_create_view_inventory_master_8.16.21.txt)). 
 > * Target list (priority) and charitable formulary information (primary) come from [iqvia_target_primary](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/IQVIA%20Target%20Primary%20Pipeline/2_Create%20Table/create_iqvia_target_primary.txt). NDCs not found in Elsevier also come from this table. 
