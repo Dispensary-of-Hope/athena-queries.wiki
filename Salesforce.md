@@ -1,4 +1,6 @@
-Tables in this pipeline reference Salesforce account, opportunity, contact, and user objects. Skyvia is used to pull in fields directly from Salesforce objects and send to S3. Once in S3, the .csv files are cleaned through a lambda function to correct parsing errors.
+Tables in this pipeline reference Salesforce account, opportunity, contact, and user objects. 
+
+Skyvia is used to pull in fields directly from Salesforce objects and send to S3. Once in S3, the .csv files are cleaned through a lambda function to correct parsing errors.
 
 # Tables in Athena
 > [sf_account](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Salesforce%20Pipeline/3_Create%20Tables/1_creating%20sf_account%20table%20using%20OpenCSVSerde.txt)
