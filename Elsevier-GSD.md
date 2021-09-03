@@ -30,11 +30,20 @@ Creates tables found in S3 bucket - **[s3://elsevier-exports/exports-folder/](ht
 > * Creates a table that shows various drug pricing models and each associated pricetypeid.
 > * DoH uses the Wholesale Acquisition Cost (WAC) in most reporting.
 > * Pricetypeid can be joined to the same field in the [price_year](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Elsevier%20GSD%20Pipeline/2_Create%20Table/7_Create_price_year.txt) table.
+>
 > [price_year](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Elsevier%20GSD%20Pipeline/2_Create%20Table/7_Create_price_year.txt)
+> * Creates a table that shows the package price associated with each pricetypeid.
+> * Packageid can be joined to the same field in the [package](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Elsevier%20GSD%20Pipeline/2_Create%20Table/4_Create_package.txt) table.
 >
 > [product](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Elsevier%20GSD%20Pipeline/2_Create%20Table/8_create_product.txt)
+> * Creates table that shows all product information for each productid.
+> * This table includes drugs that are off the market as designated by the offmarketdate field value.
+> * Productid can be joined to the same field in the [package](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Elsevier%20GSD%20Pipeline/2_Create%20Table/4_Create_package.txt) table.
 >
 > [product_ssms](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Elsevier%20GSD%20Pipeline/2_Create%20Table/9_create_product_ssms.txt)
+> * Creates a bridge table that links product and package information to drug class data through the specificproductid field
+> * Productid can be joined to the same field in the [product](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Elsevier%20GSD%20Pipeline/2_Create%20Table/8_create_product.txt) table.
+> * See the [Elsevier Product ERD](https://github.com/Dispensary-of-Hope/doh-documentation/blob/c2762742574326ed641cac29fdb657b27ceb4d61/Elsevier/ServiceAPI-Docs/ERDs/Product_Export_Flat_File.pdf) for details on how to join to specificproductid.
 >
 > [therapeutic_concept](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Elsevier%20GSD%20Pipeline/2_Create%20Table/10_create_therapeutic_concept.txt)
 >
