@@ -21,7 +21,7 @@
 Step function [Refresh_Elsevier_Tables_Production](https://console.aws.amazon.com/lambda/home?region=us-east-1#/stepfunctions/statemachine/Refresh_Elsevier_Tables_Production) runs in the order below:
 1. [refresh_drop_elsevier_tables_production](https://github.com/Dispensary-of-Hope/aws-lambdas/blob/419c83fe4f4bb1d4ac1c4d9ed82c840ffa739911/etl-lambdas/refresh_drop_elsevier_tables.py) 
 > * Drops all tables listed above
-[refresh_create_elsevier_tables_production](https://github.com/Dispensary-of-Hope/aws-lambdas/blob/419c83fe4f4bb1d4ac1c4d9ed82c840ffa739911/etl-lambdas/refresh_create_elsevier_tables.py)
+2. [refresh_create_elsevier_tables_production](https://github.com/Dispensary-of-Hope/aws-lambdas/blob/419c83fe4f4bb1d4ac1c4d9ed82c840ffa739911/etl-lambdas/refresh_create_elsevier_tables.py)
 > * Creates all tables listed above
-[refresh_create_elsevier_views_production](https://github.com/Dispensary-of-Hope/aws-lambdas/blob/419c83fe4f4bb1d4ac1c4d9ed82c840ffa739911/etl-lambdas/refresh_create_elsevier_views.py)
+3. [refresh_create_elsevier_views_production](https://github.com/Dispensary-of-Hope/aws-lambdas/blob/419c83fe4f4bb1d4ac1c4d9ed82c840ffa739911/etl-lambdas/refresh_create_elsevier_views.py)
 > * Creates all views listed above
