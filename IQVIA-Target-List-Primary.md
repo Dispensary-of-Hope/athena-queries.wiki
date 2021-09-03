@@ -1,4 +1,4 @@
-[IQVIA SMART NSP - US Edition](https://github.com/Dispensary-of-Hope/doh-documentation/blob/745040f1fa19f4831172c2e3183b025a70ad6b6a/IQVIA%20Documentation/SMART%20US%20Edition%20UserGuide_2019.pdf) is a database showing manufacturer sales for each NDC currently on the market. Tables in this pipeline combine product information of NDCs not found in Elsevier with IQVIA data mapped to the target list and charitable formulary. 
+[IQVIA SMART NSP - US Edition](https://github.com/Dispensary-of-Hope/doh-documentation/blob/745040f1fa19f4831172c2e3183b025a70ad6b6a/IQVIA%20Documentation/SMART%20US%20Edition%20UserGuide_2019.pdf) is a database showing manufacturer sales for each NDC currently on the market. Tables in this pipeline combine product information of NDCs not found in Elsevier with IQVIA data mapped to the target list and charitable formulary. Since this is a manual update, no lambdas exist for this pipeline. 
 
 # Tables in Athena:
 [iqvia_target_primary](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/IQVIA%20Target%20Primary%20Pipeline/2_Create%20Table/create_iqvia_target_primary.txt)
@@ -7,4 +7,5 @@
 > * The [IQVIA Additional Products](https://s3.console.aws.amazon.com/s3/object/iqviatables?region=us-east-1&prefix=target_primary_lists/IQVIA_Additional_Products_8.5.21.csv) file shows product information for NDCs that do not exist in Elsevier. 
 > * The field **target_list_product** represents each unique item found on the target list regardless of brand/generic status or dosage form (tablet vs. capsule). This value is mapped in the IQVIA portal.
 > * The field **priority** refers to the importance of each product in sourcing as determined by the target list (P1 > P3 > P3). This value is mapped in the IQVIA portal.
-> * The field **primary** refers to the consistency of donations. If a product is primary on the charitable formulary, then this field value will be listed as "yes". This value is manually added to the IQVIA export. 
+> * The field **primary** refers to the consistency of donations. If a product is primary on the charitable formulary, then this field value will be listed as "yes". This value is manually added to the IQVIA export.
+
