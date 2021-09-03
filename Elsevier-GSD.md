@@ -46,6 +46,8 @@ Creates tables found in S3 bucket - **[s3://elsevier-exports/exports-folder/](ht
 > * See the [Elsevier Product ERD](https://github.com/Dispensary-of-Hope/doh-documentation/blob/c2762742574326ed641cac29fdb657b27ceb4d61/Elsevier/ServiceAPI-Docs/ERDs/Product_Export_Flat_File.pdf) for details on how to join to specificproductid.
 >
 > [therapeutic_concept](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Elsevier%20GSD%20Pipeline/2_Create%20Table/10_create_therapeutic_concept.txt)
+> Creates table that shows all drug classes and therapeuticconceptid combinations.
+> There are 6 tiers of drug classes within this table. Recursive joining is necessary to accurately pull each tier. See the [Elsevier Product ERD](https://github.com/Dispensary-of-Hope/doh-documentation/blob/c2762742574326ed641cac29fdb657b27ceb4d61/Elsevier/ServiceAPI-Docs/ERDs/Product_Export_Flat_File.pdf) for details on how to join.
 >
 > [therapeutic_concept_tree](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Elsevier%20GSD%20Pipeline/2_Create%20Table/11_create_therapeutic_concept_tree.txt)
 >
