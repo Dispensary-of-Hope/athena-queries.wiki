@@ -1,6 +1,6 @@
 Tables in this pipeline show **both distribution/sales and receiving/purchase orders** on or after 1/1/2017. Fields listed in these tables after 'insulin' are historical reference values and **are not included** in the new data. These fields will eventually be removed once no longer needed for reference.
 
-**Tables in Athena**
+# Tables in Athena
 
 [orders_historical_finale](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/All%20Orders%202017%20to%20Present%20Pipeline/2_Create%20Table/1_create_orders_historical_finale.txt)
 > * Creates table that merges historical files with a finale export **showing both distribution/sales and receiving/purchase orders** on or after 1/1/2017.
@@ -17,7 +17,7 @@ Tables in this pipeline show **both distribution/sales and receiving/purchase or
 > * Creates view from [orders_historical_finale_timestamp](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/All%20Orders%202017%20to%20Present%20Pipeline/2_Create%20Table/3_create_orders_historical_finale_timestamp.txt) for reference and casts total_units to bigint
 
 
-**Step Functions & Lambdas**
+# Step Functions & Lambdas
 
 Step function [Refresh_Finale_Orders_Production](https://console.aws.amazon.com/states/home?region=us-east-1#/statemachines/view/arn:aws:states:us-east-1:276910288805:stateMachine:Refresh_Finale_Orders_Production) runs in the order below:
 
