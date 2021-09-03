@@ -2,7 +2,8 @@ Tables and views in this pipeline reference data from Finale Inventory.
 
 # Tables & Views in Athena
 [finale_inventory](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Finale%20Inventory%20Pipeline/2_Create%20Table/2_create_finale_inventory_prod_8.4.21.txt)
-> Creates a table that shows stock location, on order purchases, and inventory amounts per [NDC11](https://en.wikipedia.org/wiki/National_Drug_Code) and Lot_ID. Multiple of the same NDC may be listed in this table, but each should have a different Lot_ID and sublocation. The combination of NDC and Lot_ID will provide the lowest level of granularity when referencing inventory data. 
+> Creates a table that shows stock location, on order purchases, and inventory amounts per [NDC11](https://en.wikipedia.org/wiki/National_Drug_Code) and Lot_ID. Multiple of the same NDC may be listed in this table, but each should have a different Lot_ID and sublocation. The combination of NDC and Lot_ID will provide the lowest level of granularity when joining to finale_inventory.
+ 
 > * quantity_on_hand_units represents the total number of package units in stock
 > * available_to_promise_units represents the total number of package units in stock after considering what is on order but not shipped
 > * purchase_order_quantity represents the total number of package units that are on order to be received as donations
