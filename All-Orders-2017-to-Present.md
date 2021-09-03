@@ -25,11 +25,11 @@ Tables in this pipeline show **both distribution/sales and receiving/purchase or
 
 Step function [Refresh_Finale_Orders_Production](https://console.aws.amazon.com/states/home?region=us-east-1#/statemachines/view/arn:aws:states:us-east-1:276910288805:stateMachine:Refresh_Finale_Orders_Production) runs in the order below:
 
-1.  [refresh_drop_finale_orders_production](https://github.com/Dispensary-of-Hope/aws-lambdas/blob/419c83fe4f4bb1d4ac1c4d9ed82c840ffa739911/etl-lambdas/refresh_drop_finale_orders.py)
+ 1.  [refresh_drop_finale_orders_production](https://github.com/Dispensary-of-Hope/aws-lambdas/blob/419c83fe4f4bb1d4ac1c4d9ed82c840ffa739911/etl-lambdas/refresh_drop_finale_orders.py)
 > * Drops all tables listed above 
-
-2.  [refresh_create_finale_orders_tables_production](https://github.com/Dispensary-of-Hope/aws-lambdas/blob/419c83fe4f4bb1d4ac1c4d9ed82c840ffa739911/etl-lambdas/refresh_create_finale_orders_table.py)
+>
+ 2.  [refresh_create_finale_orders_tables_production](https://github.com/Dispensary-of-Hope/aws-lambdas/blob/419c83fe4f4bb1d4ac1c4d9ed82c840ffa739911/etl-lambdas/refresh_create_finale_orders_table.py)
 > * Creates all tables listed above
-
-3.  [refresh_create_finale_orders_view_production](https://github.com/Dispensary-of-Hope/aws-lambdas/blob/419c83fe4f4bb1d4ac1c4d9ed82c840ffa739911/etl-lambdas/refresh_create_finale_orders_view.py)
+>
+ 3.  [refresh_create_finale_orders_view_production](https://github.com/Dispensary-of-Hope/aws-lambdas/blob/419c83fe4f4bb1d4ac1c4d9ed82c840ffa739911/etl-lambdas/refresh_create_finale_orders_view.py)
 > * Creates all views listed above
