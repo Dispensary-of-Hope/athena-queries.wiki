@@ -5,6 +5,6 @@
 > Creates table that merges all files found in the S3 bucket - **s3://iqviatables/target_primary_lists/**. 
 > * The [IQVIA Target Primary](https://s3.console.aws.amazon.com/s3/object/iqviatables?region=us-east-1&prefix=target_primary_lists/IQVIA_target_primary_8.5.21.csv) file shows primary status and target list priority for all NDCs on the market. 
 > * The [IQVIA Additional Products](https://s3.console.aws.amazon.com/s3/object/iqviatables?region=us-east-1&prefix=target_primary_lists/IQVIA_Additional_Products_8.5.21.csv) file shows product information for NDCs that do not exist in Elsevier. 
-> * The field "target_list_product" represents each unique item found on the target list regardless of brand/generic status or dosage form (tablet vs. capsule). This value is mapped in the IQVIA portal.
-> * The field "priority" refers to the importance of each product in sourcing as determined by the target list (P1 > P3 > P3). This value is mapped in the IQVIA portal.
-> * The field "primary" refers to the consistency of donations. If a product is primary on the charitable formulary, then this will be listed as "yes". This value is manually added to the IQVIA export. 
+> * The field **target_list_product** represents each unique item found on the target list regardless of brand/generic status or dosage form (tablet vs. capsule). This value is mapped in the IQVIA portal.
+> * The field **priority** refers to the importance of each product in sourcing as determined by the target list (P1 > P3 > P3). This value is mapped in the IQVIA portal.
+> * The field **primary** refers to the consistency of donations. If a product is primary on the charitable formulary, then this field value will be listed as "yes". This value is manually added to the IQVIA export. 
