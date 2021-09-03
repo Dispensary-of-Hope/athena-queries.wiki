@@ -18,7 +18,7 @@ Tables in Athena:
 
 Lambdas in AWS:
 
-Step function Refresh_Finale_Orders_Production runs in the order below:
+_Step function [Refresh_Finale_Orders_Production](https://console.aws.amazon.com/states/home?region=us-east-1#/statemachines/view/arn:aws:states:us-east-1:276910288805:stateMachine:Refresh_Finale_Orders_Production) runs in the order below_
 
 1. [refresh_drop_finale_orders_production](https://github.com/Dispensary-of-Hope/aws-lambdas/blob/419c83fe4f4bb1d4ac1c4d9ed82c840ffa739911/etl-lambdas/refresh_drop_finale_orders.py)
 > * Drops all tables listed above 
