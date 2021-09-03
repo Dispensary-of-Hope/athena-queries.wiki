@@ -1,6 +1,6 @@
 The tables and views in this pipeline show both historical and new quarterly number data. 
 
-_The quarterly numbers consist of 3 metrics that are reported by sites - total unique patients, total 30-day fills, and total patient encounters per quarter. Sites are required to submit these metrics by the 10th day following the quarter being reported (Ex: Q1 numbers should be submitted by 4/10)._
+The quarterly numbers consist of 3 metrics that are reported by sites - total unique patients, total 30-day fills, and total patient encounters per quarter. Sites are required to submit these metrics by the 10th day following the quarter being reported (Ex: Q1 numbers should be submitted by 4/10).
 
 # Tables and Views in Athena
 > [quarterly_historical](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Quarterly%20Numbers/2_Create%20Table/create_quarterly_historical.txt)
