@@ -1,4 +1,4 @@
-Views in this pipeline were used to create the customer reports. Company_id is used for user authentication in BigCommerce and must be included in each view showing site specific information. 
+Views in this pipeline were used to create the customer reports. Company_id is used for user authentication in BigCommerce and must be included when showing site specific information. 
 
 # Views in Athena:
 > [view_available_inventory](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Customer%20Report%20Pipeline/view_available_inventory.txt)
