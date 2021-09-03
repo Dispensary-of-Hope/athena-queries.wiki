@@ -16,7 +16,7 @@
 * [prod_elsevier_2_aggregate_drugclass](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Elsevier%20GSD%20Pipeline/2_Create%20Table/15_prod_elsevier_2_aggregate_drugclass_8.4.21.txt)
 * [view_elsevier_drugclass_convert](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Elsevier%20GSD%20Pipeline/2_Create%20Table/16_prod_elsevier_3_drugclass_convert_8.4.21.txt)
 
-# Lambdas
+# Step Functions & Lambdas
 
 Step function [Refresh_Elsevier_Tables_Production](https://console.aws.amazon.com/lambda/home?region=us-east-1#/stepfunctions/statemachine/Refresh_Elsevier_Tables_Production) runs in the order below:
 1. [refresh_drop_elsevier_tables_production](https://github.com/Dispensary-of-Hope/aws-lambdas/blob/419c83fe4f4bb1d4ac1c4d9ed82c840ffa739911/etl-lambdas/refresh_drop_elsevier_tables.py) 
