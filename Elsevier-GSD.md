@@ -72,7 +72,7 @@ Creates a series of tables and views that show product, package, pricing, and dr
 > * Creates table from [prod_elsevier_1](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Elsevier%20GSD%20Pipeline/2_Create%20Table/14_prod_elsevier_1_8.4.21.txt)
 > * An array is used to combines multiple drug classes per NDC into one value. This prevent duplicates for NDCs that fall under multiple drug class categories.
 > * This table excludes NDCs that are off the market.
-
+>
 > [view_elsevier_drugclass_convert](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Elsevier%20GSD%20Pipeline/2_Create%20Table/16_prod_elsevier_3_drugclass_convert_8.4.21.txt)
 > * Creates view from [prod_elsevier_2_aggregate_drugclass](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Elsevier%20GSD%20Pipeline/2_Create%20Table/15_prod_elsevier_2_aggregate_drugclass_8.4.21.txt).
 > * The drug class convert table is used to map each drug class array back to one drug class per NDC.
