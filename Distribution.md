@@ -4,7 +4,7 @@ The tables and views in this pipeline show data relevant to overall distribution
 # Tables & Views in Athena
 > [YoY_units](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Distribution%20Pipeline/2_Create_Table/2_create_YoY_units.txt)
 > * Creates table that shows a year-over-year comparison of package units distributed vs. received. 
-> * Table values used in calculating year-over-year % growth. 
+> * Values from this table are used in calculating year-over-year % growth. 
 >
 > [view_irregular_orders](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Distribution%20Pipeline/3_Create_or_Replace_Views/3_create_view_irregular_orders.txt)
 > * Creates table that shows orders for products with low stock when comparing to the past 6 months of distribution.
