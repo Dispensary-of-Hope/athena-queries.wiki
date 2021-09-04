@@ -1,7 +1,7 @@
 The tables and views in this pipeline show data relevant to overall distribution of products.
 
 
-# Tables & Views in Athena
+## Tables & Views in Athena
 > [YoY_units](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Distribution%20Pipeline/2_Create_Table/2_create_YoY_units.txt)
 > * Creates table that shows a year-over-year comparison of package units distributed vs. received. 
 > * Values from this table are used in calculating year-over-year % growth. 
@@ -17,6 +17,6 @@ The tables and views in this pipeline show data relevant to overall distribution
 > * Creates table that compares distribution, receiving, destruction, and in stock amounts to hazardous NDCs in Elsevier.
 > * A product is considered hazardous if the p_code, u_code, f_code, or k_code is populated.
 
-# Lambdas
+## Lambdas
 > [refresh_distribution_production](https://console.aws.amazon.com/lambda/home?region=us-east-1#/functions/refresh_distribution_production?tab=code)
 > * Drops and Creates tables and views listed above
