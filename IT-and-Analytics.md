@@ -9,6 +9,7 @@ The tables and views in this pipeline show data relevant to the new IT system.
 > * Creates table that shows NDCs without assigned drug classes in both Finale and BigCommerce
 
 # Lambdas
-> [get-BigCommerce-missing-drug-class-production](https://console.aws.amazon.com/lambda/home?region=us-east-1#/functions/get-bigCommerce-missing-drug-class-production?tab=code)
+> 1. [get-BigCommerce-missing-drug-class-production](https://console.aws.amazon.com/lambda/home?region=us-east-1#/functions/get-bigCommerce-missing-drug-class-production?tab=code)
 > * Creates a .csv file showing missing drug classes in **[s3://bigcommerce-products-production/](https://s3.console.aws.amazon.com/s3/buckets/bigcommerce-products-production?region=us-east-1&tab=objects)**
->
+> 2. [refresh_it_and_analytics_dashboard_production](https://console.aws.amazon.com/lambda/home?region=us-east-1#/functions/refresh_it_and_analytics_dashboard_production?tab=code)
+> * Drops and Creates tables and views listed above
