@@ -1,6 +1,6 @@
 Queries in this pipeline are primarily referenced in the supply chain reports.
 
-Tables in Athena:
+## Tables & Views in Athena
 * [historical_donations](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Supply%20Chain%20Pipeline/2_Create_Donor_Report/1a_create_historical_donations.txt)
 * [date_table](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Supply%20Chain%20Pipeline/2_Create_Donor_Report/1b_create_date_table.txt)
 * [drug_class_convert](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Supply%20Chain%20Pipeline/2_Create_Donor_Report/1c_create_drug_class_convert.txt)
@@ -15,13 +15,14 @@ Tables in Athena:
 * [manufacturer_offers_past_year](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Supply%20Chain%20Pipeline/4_Create_Scott_s_Dashboard/6_mfg_offers_past_year.txt)
 * [purchase_2015_to_present](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Supply%20Chain%20Pipeline/6_Create_Donor_Receipts/3_create_purchase_2015_to_present.txt)
 * [donor_receipts](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Supply%20Chain%20Pipeline/6_Create_Donor_Receipts/4_create_donor_receipts.txt)
-
-Views in Athena:
 * [view_donor_report](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Supply%20Chain%20Pipeline/2_Create_Donor_Report/3_view_donor_report.txt)
 * [view_ordering_tool](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Supply%20Chain%20Pipeline/3_Create_Ordering_Tool/2_create_view_ordering_tool_8.16.21.txt)
 * [view_scotts_db](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Supply%20Chain%20Pipeline/4_Create_Scott_s_Dashboard/3_create_view_scotts_db.txt)
 * [view_target_list_products](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Supply%20Chain%20Pipeline/4_Create_Scott_s_Dashboard/4_view_target_list_products.txt)
 * [view_pams_db](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Supply%20Chain%20Pipeline/5_Create_Pam_s_Dashboard/view_pams_dashboard.txt)
 * [view_insulin_tracker](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Supply%20Chain%20Pipeline/7_Create_Insulin_Tracker/1_create_view_insulin_tracker.txt)
+
+## Step Functions & Lambdas
+
 
 
