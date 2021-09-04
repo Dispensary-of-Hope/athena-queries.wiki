@@ -1,6 +1,6 @@
 Tables and views in this pipeline reference data from Finale Inventory. 
 
-# Tables & Views in Athena
+## Tables & Views in Athena
 [finale_inventory](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Finale%20Inventory%20Pipeline/2_Create%20Table/2_create_finale_inventory_prod_8.4.21.txt)
 
 > Creates a table that shows stock location, on order purchases, and inventory amounts per [NDC11](https://en.wikipedia.org/wiki/National_Drug_Code) and Lot_ID. Finale inventory export can be found in S3 bucket - **[s3://finale-reports-bucket-prod/Finale Inventory/](https://s3.console.aws.amazon.com/s3/buckets/finale-reports-bucket-prod?prefix=Finale%20Inventory/&region=us-east-1)**. Multiple of the same NDC may be listed, but each should have a different Lot_ID and sublocation. The combination of NDC and Lot_ID will provide the lowest level of granularity when joining to finale_inventory.
@@ -20,7 +20,7 @@ Tables and views in this pipeline reference data from Finale Inventory.
 > * Inventory information is pulled from [finale_inventory](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Finale%20Inventory%20Pipeline/2_Create%20Table/2_create_finale_inventory_prod_8.4.21.txt)
 > * Manufacturer information is pulled from [regular_donors](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Supply%20Chain%20Pipeline/2_Create_Donor_Report/1e_create_regular_donors.txt)
 
-# Step Functions & Lambdas
+## Step Functions & Lambdas
 Step function [Refresh_Finale_Inventory_Production](https://console.aws.amazon.com/states/home?region=us-east-1#/statemachines/view/arn:aws:states:us-east-1:276910288805:stateMachine:Refresh_Finale_Inventory_Production) runs in the order below:
 1. [refresh_drop_finale_inventory_table_production](https://github.com/Dispensary-of-Hope/aws-lambdas/blob/419c83fe4f4bb1d4ac1c4d9ed82c840ffa739911/etl-lambdas/refresh_drop_finale_inventory_table.py)
 > * Drops all tables listed above
