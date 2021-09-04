@@ -23,16 +23,19 @@ Queries in this pipeline are primarily referenced in the supply chain reports.
 * [view_insulin_tracker](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Supply%20Chain%20Pipeline/7_Create_Insulin_Tracker/1_create_view_insulin_tracker.txt)
 
 ## Step Functions & Lambdas
-Step function [refresh_donor_receipts_production](https://console.aws.amazon.com/states/home?region=us-east-1#/statemachines/view/arn:aws:states:us-east-1:276910288805:stateMachine:refresh_donor_receipts_production) runs in the order below:
-1. [refresh_drop_donor_recipts_production](https://console.aws.amazon.com/lambda/home?region=us-east-1#/functions/refresh_drop_donor_receipts_production?tab=code)
+**Step function [refresh_donor_receipts_production](https://console.aws.amazon.com/states/home?region=us-east-1#/statemachines/view/arn:aws:states:us-east-1:276910288805:stateMachine:refresh_donor_receipts_production) runs in the order below:**
+1. [refresh_drop_donor_receipts_production](https://console.aws.amazon.com/lambda/home?region=us-east-1#/functions/refresh_drop_donor_receipts_production?tab=code)
 > * Drops tables [purchase_2015_to_present](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Supply%20Chain%20Pipeline/6_Create_Donor_Receipts/3_create_purchase_2015_to_present.txt)
 and [donor_receipts](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Supply%20Chain%20Pipeline/6_Create_Donor_Receipts/4_create_donor_receipts.txt)
-2.[refresh_create_donor_receipts_table_production](https://console.aws.amazon.com/lambda/home?region=us-east-1#/functions/refresh_create_donor_receipts_table_production?tab=code)
+
+2. [refresh_create_donor_receipts_table_production](https://console.aws.amazon.com/lambda/home?region=us-east-1#/functions/refresh_create_donor_receipts_table_production?tab=code)
 > * Creates tables [purchase_2015_to_present](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Supply%20Chain%20Pipeline/6_Create_Donor_Receipts/3_create_purchase_2015_to_present.txt)
 and [donor_receipts](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Supply%20Chain%20Pipeline/6_Create_Donor_Receipts/4_create_donor_receipts.txt)
+> 
+> 
+> 
 
-
-Step function [refresh_supply_chain_data_production](https://console.aws.amazon.com/states/home?region=us-east-1#/executions/details/arn:aws:states:us-east-1:276910288805:execution:refresh_supply_chain_data_production:76453f3e-991d-57c0-fb2c-4dab0ea3d2cf_2bb2aabf-c344-c4b8-16fc-5c11f3f47478) runs in the order below:
+**Step function [refresh_supply_chain_data_production](https://console.aws.amazon.com/states/home?region=us-east-1#/executions/details/arn:aws:states:us-east-1:276910288805:execution:refresh_supply_chain_data_production:76453f3e-991d-57c0-fb2c-4dab0ea3d2cf_2bb2aabf-c344-c4b8-16fc-5c11f3f47478) runs in the order below:**
 1. [refresh_drop_donor_tables_production](https://github.com/Dispensary-of-Hope/aws-lambdas/blob/419c83fe4f4bb1d4ac1c4d9ed82c840ffa739911/etl-lambdas/refresh_drop_donor_tables.py)
 > * Drops tables [regular_donors](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Supply%20Chain%20Pipeline/2_Create_Donor_Report/1e_create_regular_donors.txt), [donor_report_1](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Supply%20Chain%20Pipeline/2_Create_Donor_Report/2_donor_report1.txt), [donor_total_doses](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Supply%20Chain%20Pipeline/2_Create_Donor_Report/4_donor_total_doses.txt), [historical_donations](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Supply%20Chain%20Pipeline/2_Create_Donor_Report/1a_create_historical_donations.txt), [date_table](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Supply%20Chain%20Pipeline/2_Create_Donor_Report/1b_create_date_table.txt), [drug_class_convert](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Supply%20Chain%20Pipeline/2_Create_Donor_Report/1c_create_drug_class_convert.txt), and [donor_id_finale](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Supply%20Chain%20Pipeline/2_Create_Donor_Report/1d_donor_id_finale.txt)
 2. [refresh_create_donor_tables_production](https://github.com/Dispensary-of-Hope/aws-lambdas/blob/419c83fe4f4bb1d4ac1c4d9ed82c840ffa739911/etl-lambdas/refresh_create_donor_tables.py)
