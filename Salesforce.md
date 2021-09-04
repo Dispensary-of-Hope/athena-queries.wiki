@@ -31,6 +31,6 @@ Step function [refresh_salesforce_data_production](https://console.aws.amazon.co
 1. [refresh_drop_salesforce_tables_production](https://github.com/Dispensary-of-Hope/aws-lambdas/blob/419c83fe4f4bb1d4ac1c4d9ed82c840ffa739911/etl-lambdas/refresh_drop_salesforce_tables.py)
 > * Drops all tables listed above
 2. [salesforce-object-python-cleanup](https://github.com/Dispensary-of-Hope/aws-lambdas/blob/c55f04dc4513e536b42d90a854e1ae2ea77b47f6/python-lambdas/salesforce-object-python-cleanup.py)
-> * Cleans up the Salesforce .csv files in order to parse correctly
+> * Cleans up the Salesforce .csv files to correct parsing errors
 3. [refresh_create_salesforce_tables_production](https://github.com/Dispensary-of-Hope/aws-lambdas/blob/c55f04dc4513e536b42d90a854e1ae2ea77b47f6/etl-lambdas/refresh_create_salesforce_tables.py)
 > * Creates all tables listed above
