@@ -4,10 +4,10 @@ Skyvia is used to pull in fields directly from Salesforce objects and store in S
 
 # Tables in Athena
 > [sf_account](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Salesforce%20Pipeline/3_Create%20Tables/1_creating%20sf_account%20table%20using%20OpenCSVSerde.txt)
->
+> * Creates table from Salesforce account object export located in the S3 Bucket - **[s3://salesforceobjectexport/Account_clean/](https://s3.console.aws.amazon.com/s3/buckets/salesforceobjectexport?region=us-east-1&prefix=Account_clean/&showversions=false)**
 >
 > [sf_opportunity](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Salesforce%20Pipeline/3_Create%20Tables/2_creating%20sf_opportunity%20table%20using%20OpenCSVSerde.txt)
->
+> * Creates table from Salesforce opportunity object export located in the S3 Bucket - **[s3://salesforceobjectexport/Opportunity_clean/](https://s3.console.aws.amazon.com/s3/buckets/salesforceobjectexport?region=us-east-1&prefix=Opportunity_clean/&showversions=false)**
 >
 > [sf_contact](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Salesforce%20Pipeline/3_Create%20Tables/3_creating%20sf_contact%20table%20using%20OpenCSVSerde.txt)
 >
