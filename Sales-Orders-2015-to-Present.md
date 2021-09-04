@@ -1,6 +1,6 @@
 Tables in this pipeline show **only distribution/sales orders** on or after 1/1/2015 and do not include receiving/purchase data. Fields listed in these tables after 'insulin' are historical reference values and **are not included** in the new data. These fields will eventually be removed once no longer needed for reference.
 
-# Tables in Athena
+## Tables in Athena
 
 [orders_2015_to_present](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Sales%20Orders%202015%20to%20Present/2_Create%20Table/1_create_orders_2015_to_present.txt)
 
@@ -14,7 +14,7 @@ Tables in this pipeline show **only distribution/sales orders** on or after 1/1/
 > * Site_id is the field used to join because it is the only id available in the finale export. 
 > * Company_id was added to the table because it is used for user authentication when viewing the Quicksight reports in Bigcommerce.
 
-# Step Functions & Lambdas
+## Step Functions & Lambdas
 Step Function [Refresh_Orders_Tables_Production](https://console.aws.amazon.com/states/home?region=us-east-1#/statemachines/view/arn:aws:states:us-east-1:276910288805:stateMachine:Refresh_Order_Tables_Production) runs in the order below:
 1. [refresh_drop_sales_order_tables_production](https://github.com/Dispensary-of-Hope/aws-lambdas/blob/419c83fe4f4bb1d4ac1c4d9ed82c840ffa739911/etl-lambdas/refresh_drop_sales_order_tables.py)
 > * Drops all tables listed above
