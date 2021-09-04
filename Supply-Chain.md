@@ -24,7 +24,7 @@ Queries in this pipeline are primarily referenced in the supply chain reports.
 
 ## Step Functions & Lambdas
 
-Step function refresh_supply_chain_data_production runs in the order below:
+Step function [refresh_supply_chain_data_production](https://console.aws.amazon.com/states/home?region=us-east-1#/executions/details/arn:aws:states:us-east-1:276910288805:execution:refresh_supply_chain_data_production:76453f3e-991d-57c0-fb2c-4dab0ea3d2cf_2bb2aabf-c344-c4b8-16fc-5c11f3f47478) runs in the order below:
 > 1. [refresh_drop_donor_tables_production](https://github.com/Dispensary-of-Hope/aws-lambdas/blob/419c83fe4f4bb1d4ac1c4d9ed82c840ffa739911/etl-lambdas/refresh_drop_donor_tables.py)
 > 2. [refresh_create_donor_tables_production](https://github.com/Dispensary-of-Hope/aws-lambdas/blob/419c83fe4f4bb1d4ac1c4d9ed82c840ffa739911/etl-lambdas/refresh_create_donor_tables.py)
 > 3. [refresh_drop_ordering_tool_tables_production](https://github.com/Dispensary-of-Hope/aws-lambdas/blob/419c83fe4f4bb1d4ac1c4d9ed82c840ffa739911/etl-lambdas/refresh_drop_ordering_tool_tables.py)
