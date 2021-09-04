@@ -24,5 +24,12 @@ Queries in this pipeline are primarily referenced in the supply chain reports.
 
 ## Step Functions & Lambdas
 
-
+Step function refresh_supply_chain_data_production runs in the order below:
+> 1. [refresh_drop_donor_tables_production](https://github.com/Dispensary-of-Hope/aws-lambdas/blob/419c83fe4f4bb1d4ac1c4d9ed82c840ffa739911/etl-lambdas/refresh_drop_donor_tables.py)
+> 2. [refresh_create_donor_tables_production](https://github.com/Dispensary-of-Hope/aws-lambdas/blob/419c83fe4f4bb1d4ac1c4d9ed82c840ffa739911/etl-lambdas/refresh_create_donor_tables.py)
+> 3. [refresh_drop_ordering_tool_tables_production](https://github.com/Dispensary-of-Hope/aws-lambdas/blob/419c83fe4f4bb1d4ac1c4d9ed82c840ffa739911/etl-lambdas/refresh_drop_ordering_tool_tables.py)
+> 4. [refresh_create_ordering_tool_tables_production](https://github.com/Dispensary-of-Hope/aws-lambdas/blob/419c83fe4f4bb1d4ac1c4d9ed82c840ffa739911/etl-lambdas/refresh_create_ordering_tool_tables.py)
+> 5. [refresh_drop_scotts_tables_production](https://github.com/Dispensary-of-Hope/aws-lambdas/blob/419c83fe4f4bb1d4ac1c4d9ed82c840ffa739911/etl-lambdas/refresh_drop_scotts_tables.py)
+> 6. [refresh_create_scotts_table_production](https://github.com/Dispensary-of-Hope/aws-lambdas/blob/419c83fe4f4bb1d4ac1c4d9ed82c840ffa739911/etl-lambdas/refresh_create_scotts_table.py)
+> 7. [refresh_create_pams_dashboard_production](https://github.com/Dispensary-of-Hope/aws-lambdas/blob/419c83fe4f4bb1d4ac1c4d9ed82c840ffa739911/etl-lambdas/refresh_create_pams_dashboard.py)
 
