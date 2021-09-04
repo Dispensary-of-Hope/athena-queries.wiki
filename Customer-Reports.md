@@ -1,6 +1,6 @@
 Views in this pipeline were used to create the customer reports. Company_id is used for user authentication in BigCommerce and must be included when showing site specific information. 
 
-# Views in Athena:
+## Views in Athena:
 > [view_available_inventory](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Customer%20Report%20Pipeline/view_available_inventory.txt)
 > * Creates table from [view_inventory_master](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Finale%20Inventory%20Pipeline/2_Create%20Table/3_create_view_inventory_master_8.16.21.txt) showing the quantity available to order for each NDC11.
 > 
@@ -23,7 +23,7 @@ Views in this pipeline were used to create the customer reports. Company_id is u
 > [view_summary_by_drug_report](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Customer%20Report%20Pipeline/view_summary_by_drug_report.txt)
 > * Creates table from [orders_with_companyid](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Sales%20Orders%202015%20to%20Present/2_Create%20Table/2_orders_with_companyid.txt) showing product utilization by NDC and account. 
 
-# Lambdas
+## Lambdas
 > [refresh_create_dashboard_views_production](https://github.com/Dispensary-of-Hope/aws-lambdas/blob/419c83fe4f4bb1d4ac1c4d9ed82c840ffa739911/etl-lambdas/refresh_create_dashboard_views.py)
 > * Creates or replaces all views listed above. 
 
