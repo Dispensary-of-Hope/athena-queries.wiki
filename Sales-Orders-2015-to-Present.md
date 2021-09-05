@@ -16,7 +16,11 @@ Tables in this pipeline show **only distribution/sales orders** on or after 1/1/
 
 ## Step Functions & Lambdas
 Step Function [Refresh_Orders_Tables_Production](https://console.aws.amazon.com/states/home?region=us-east-1#/statemachines/view/arn:aws:states:us-east-1:276910288805:stateMachine:Refresh_Order_Tables_Production) runs in the order below:
-1. [refresh_drop_sales_order_tables_production](https://github.com/Dispensary-of-Hope/aws-lambdas/blob/419c83fe4f4bb1d4ac1c4d9ed82c840ffa739911/etl-lambdas/refresh_drop_sales_order_tables.py)
-> * Drops all tables listed above
-2. [refresh_create_sales_orders_tables_production](https://github.com/Dispensary-of-Hope/aws-lambdas/blob/419c83fe4f4bb1d4ac1c4d9ed82c840ffa739911/etl-lambdas/refresh_create_sales_order_tables.py)
-> * Creates all tables listed above
+> 1. [refresh_drop_sales_order_tables_production](https://github.com/Dispensary-of-Hope/aws-lambdas/blob/419c83fe4f4bb1d4ac1c4d9ed82c840ffa739911/etl-lambdas/refresh_drop_sales_order_tables.py)
+>
+>    * Drops all tables listed above
+>
+> 2. [refresh_create_sales_orders_tables_production](https://github.com/Dispensary-of-Hope/aws-lambdas/blob/419c83fe4f4bb1d4ac1c4d9ed82c840ffa739911/etl-lambdas/refresh_create_sales_order_tables.py)
+>
+>    * Creates all tables listed above
+>
