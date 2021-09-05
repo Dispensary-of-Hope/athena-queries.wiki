@@ -7,5 +7,5 @@ Tables in this pipeline show orders and products from BigCommerce. Workflows to 
 >
 > [products](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Bundle%20B2B%20Orders%20+%20Products/creating%20products%20table%20from%20b3-products-csv.txt)
 > 
-> * Creates table that shows all products in BigCommerce
+> * Creates table that shows all products in BigCommerce.
 >
