@@ -1,20 +1,59 @@
 ### Welcome to the athena-queries wiki!
 
-ETL Pipelines include
+## Athena ETL Pipelines
 
-* [Sales Orders 2015 to Present](https://github.com/Dispensary-of-Hope/athena-queries/wiki/Sales-Orders-2015-to-Present) 
-* [All Orders 2017 to Present](https://github.com/Dispensary-of-Hope/athena-queries/wiki/All-Orders-2017-to-Present)
-* [BundleB2B Orders and Products](https://github.com/Dispensary-of-Hope/athena-queries/wiki/BundleB2B-Orders-and-Products)
-* [Finale Inventory](https://github.com/Dispensary-of-Hope/athena-queries/wiki/Finale-Inventory)
-* [IQVIA Target List Primary](https://github.com/Dispensary-of-Hope/athena-queries/wiki/IQVIA-Target-List-Primary)
-* [Elsevier GSD](https://github.com/Dispensary-of-Hope/athena-queries/wiki/Elsevier-GSD)
-* [Quarterly Numbers](https://github.com/Dispensary-of-Hope/athena-queries/wiki/Quarterly-Numbers)
-* [Salesforce](https://github.com/Dispensary-of-Hope/athena-queries/wiki/Salesforce) 
-* [Customer Reports](https://github.com/Dispensary-of-Hope/athena-queries/wiki/Customer-Reports)
-* [Supply Chain](https://github.com/Dispensary-of-Hope/athena-queries/wiki/Supply-Chain) 
-* [NE and AM Reports](https://github.com/Dispensary-of-Hope/athena-queries/wiki/NE-and-AM-Reports) 
-* [Distribution](https://github.com/Dispensary-of-Hope/athena-queries/wiki/Distribution)
-* [IT and Analytics](https://github.com/Dispensary-of-Hope/athena-queries/wiki/IT-and-Analytics)
+> 1. [Sales Orders 2015 to Present](https://github.com/Dispensary-of-Hope/athena-queries/wiki/Sales-Orders-2015-to-Present)
+>
+>    * This pipeline shows **only distribution/sales orders** on or after 1/1/2015 and do not include receiving/purchase data. Fields listed in these tables after 'insulin' are historical reference values and **are not included** in the new data. These fields will eventually be removed once no longer needed for reference.
+> 
+> 2. [All Orders 2017 to Present](https://github.com/Dispensary-of-Hope/athena-queries/wiki/All-Orders-2017-to-Present)
+>
+>    * This pipeline shows **both distribution/sales and receiving/purchase orders** on or after 1/1/2017. Fields listed in these tables after 'insulin' are historical reference values and **are not included** in the new data. These fields will eventually be removed once no longer needed for reference.
+>
+> 3. [BundleB2B Orders and Products](https://github.com/Dispensary-of-Hope/athena-queries/wiki/BundleB2B-Orders-and-Products)
+>
+>    * This pipeline shows orders and products from BigCommerce. Workflows to pull this data were set up by WWT when building the initial system. As of 9/2/21, these tables are not being used in the internal or external reports.
+>
+> 4. [Finale Inventory](https://github.com/Dispensary-of-Hope/athena-queries/wiki/Finale-Inventory)
+>
+>    * This pipeline references data from Finale Inventory. 
+>
+> 5. [IQVIA Target List Primary](https://github.com/Dispensary-of-Hope/athena-queries/wiki/IQVIA-Target-List-Primary)
+>
+>    * This pipeline combines product information of NDCs not found in Elsevier with IQVIA data mapped to the target list and charitable formulary. This pipeline is updated manually every quarter.
+>
+> 6. [Elsevier GSD](https://github.com/Dispensary-of-Hope/athena-queries/wiki/Elsevier-GSD)
+>
+>     * This pipeline references [Elsevier Gold Standard](https://github.com/Dispensary-of-Hope/doh-documentation/blob/c2762742574326ed641cac29fdb657b27ceb4d61/Elsevier/ServiceAPI-Docs/GSDD5_Overview.pdf) - a drug information database used primarily for product, package, pricing, and drug class information. It is the central source of drug information used in BigCommerce, AWS, and Finale Inventory. 
+>
+> [Quarterly Numbers](https://github.com/Dispensary-of-Hope/athena-queries/wiki/Quarterly-Numbers)
+>
+>    * This pipeline references both historical and new quarterly number data.
+>
+> [Salesforce](https://github.com/Dispensary-of-Hope/athena-queries/wiki/Salesforce) 
+>
+>    * This pipeline references Salesforce account, opportunity, contact, and user objects.
+>
+> [Customer Reports](https://github.com/Dispensary-of-Hope/athena-queries/wiki/Customer-Reports)
+>
+>    * This pipeline is used in generating the customer reports.
+>
+> [Supply Chain](https://github.com/Dispensary-of-Hope/athena-queries/wiki/Supply-Chain)
+>
+>
+> 
+> [NE and AM Reports](https://github.com/Dispensary-of-Hope/athena-queries/wiki/NE-and-AM-Reports)
+>
+>
+> 
+> [Distribution](https://github.com/Dispensary-of-Hope/athena-queries/wiki/Distribution)
+>
+> * This pipeline shows data relevant to overall distribution of products.
+>
+> [IT and Analytics](https://github.com/Dispensary-of-Hope/athena-queries/wiki/IT-and-Analytics)
+>
+> * This pipeline is used to generate reports for monitoring and tracking data in the new IT system.
+>
 
 
 
