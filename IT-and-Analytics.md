@@ -1,4 +1,4 @@
-The tables and views in this pipeline show data relevant to the new IT system. 
+The tables and views in this pipeline are used to generate reports for monitoring and tracking data in the new IT system.
 
 ## Tables & Views in Athena
 > [missing_drugclass_bigcommerce](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/IT%20_%20Analytics%20Pipeline/2_create_missing_drugclass_bigcommerce.txt)
