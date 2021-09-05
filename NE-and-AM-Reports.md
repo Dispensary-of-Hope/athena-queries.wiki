@@ -1,12 +1,10 @@
 Queries in this pipeline are primarily referenced in the network expansion and account management reports. 
 
-Tables in Athena include:
+## Tables & Views in Athena
 * [ne_exec_db_totals](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/AM%20_%20NE%20Pipeline/2_Create%20Table/3_create_ne_exec_db_totals.txt)
 * [retired_and_active_sites](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/AM%20_%20NE%20Pipeline/2_Create%20Table/4_create_retired_and_active_sites.txt)
 * [historical_doses_wac_shipped](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/AM%20_%20NE%20Pipeline/2_Create%20Table/5_create_historical_doses_wac_shipped.txt)
 * [historical_doses_wac_timestamp](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/AM%20_%20NE%20Pipeline/2_Create%20Table/6_create_historical_doses_wac_timestamp.txt)
-
-Views in Athena include:
 * [view_missing_quarterly_numbers](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/AM%20_%20NE%20Pipeline/3_Create_or_Replace_Views/10_create_view_missing_quarterly_numbers.txt)
 * [view_planned_usage_tracking_usage_tracking](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/AM%20_%20NE%20Pipeline/3_Create_or_Replace_Views/11_create_view_planned_usage.txt)
 * [view_planned_usage_tracking_currently_in_stock](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/AM%20_%20NE%20Pipeline/3_Create_or_Replace_Views/12_create_view_planned_usage_in_stock.txt)
@@ -14,3 +12,17 @@ Views in Athena include:
 * [view_ne_exec_dashboard](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/AM%20_%20NE%20Pipeline/3_Create_or_Replace_Views/7_create_view_NE_exec_dashboard.txt)
 * [view_retired_active_sites](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/AM%20_%20NE%20Pipeline/3_Create_or_Replace_Views/8_create_view_retired_active_sites.txt)
 * [view_am_dashboard](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/AM%20_%20NE%20Pipeline/3_Create_or_Replace_Views/9_create_view_am_dashboard.txt)
+
+## Step Functions & Lambdas
+**Step function [refresh_ne_and_am_dashboards_production](https://console.aws.amazon.com/states/home?region=us-east-1#/statemachines/view/arn:aws:states:us-east-1:276910288805:stateMachine:refresh_ne_and_am_dashboards_production) runs in the order below:**
+> 1. [refresh_drop_AM_and_NE_production](https://console.aws.amazon.com/lambda/home?region=us-east-1#/functions/refresh_drop_AM_and_NE_production?tab=code)
+>    * Drops table [ne_exec_db_totals](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/AM%20_%20NE%20Pipeline/2_Create%20Table/3_create_ne_exec_db_totals.txt)
+and [retired_and_active_sites](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/AM%20_%20NE%20Pipeline/2_Create%20Table/4_create_retired_and_active_sites.txt)
+> 2. [refresh_create_AM_and_NE_tables_production](https://console.aws.amazon.com/lambda/home?region=us-east-1#/functions/refresh_create_AM_and_NE_tables_production?tab=code)
+>
+>    * Creates tables and views [ne_exec_db_totals](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/AM%20_%20NE%20Pipeline/2_Create%20Table/3_create_ne_exec_db_totals.txt), [retired_and_active_sites](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/AM%20_%20NE%20Pipeline/2_Create%20Table/4_create_retired_and_active_sites.txt), [historical_doses_wac_shipped](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/AM%20_%20NE%20Pipeline/2_Create%20Table/5_create_historical_doses_wac_shipped.txt), [historical_doses_wac_timestamp](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/AM%20_%20NE%20Pipeline/2_Create%20Table/6_create_historical_doses_wac_timestamp.txt), and [view_planned_usage_tracking_currently_in_stock](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/AM%20_%20NE%20Pipeline/3_Create_or_Replace_Views/12_create_view_planned_usage_in_stock.txt)
+>
+> 3. [refresh_create_view_AM_and_NE_production](https://console.aws.amazon.com/lambda/home?region=us-east-1#/functions/refresh_create_views_AM_and_NE_production?tab=code)
+>
+>    * Creates views [view_missing_quarterly_numbers](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/AM%20_%20NE%20Pipeline/3_Create_or_Replace_Views/10_create_view_missing_quarterly_numbers.txt), [view_planned_usage_tracking_usage_tracking](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/AM%20_%20NE%20Pipeline/3_Create_or_Replace_Views/11_create_view_planned_usage.txt), [view_ehope_reports](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/AM%20_%20NE%20Pipeline/3_Create_or_Replace_Views/13_create_view_ehope_reports.txt), [view_ne_exec_dashboard](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/AM%20_%20NE%20Pipeline/3_Create_or_Replace_Views/7_create_view_NE_exec_dashboard.txt), [view_retired_active_sites](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/AM%20_%20NE%20Pipeline/3_Create_or_Replace_Views/8_create_view_retired_active_sites.txt), and [view_am_dashboard](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/AM%20_%20NE%20Pipeline/3_Create_or_Replace_Views/9_create_view_am_dashboard.txt)
+>
