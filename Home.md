@@ -26,33 +26,33 @@
 >
 >     * This pipeline references [Elsevier Gold Standard](https://github.com/Dispensary-of-Hope/doh-documentation/blob/c2762742574326ed641cac29fdb657b27ceb4d61/Elsevier/ServiceAPI-Docs/GSDD5_Overview.pdf) - a drug information database used primarily for product, package, pricing, and drug class information. It is the central source of drug information used in BigCommerce, AWS, and Finale Inventory. 
 >
-> [Quarterly Numbers](https://github.com/Dispensary-of-Hope/athena-queries/wiki/Quarterly-Numbers)
+> 7. [Quarterly Numbers](https://github.com/Dispensary-of-Hope/athena-queries/wiki/Quarterly-Numbers)
 >
 >    * This pipeline references both historical and new quarterly number data.
 >
-> [Salesforce](https://github.com/Dispensary-of-Hope/athena-queries/wiki/Salesforce) 
+> 8. [Salesforce](https://github.com/Dispensary-of-Hope/athena-queries/wiki/Salesforce) 
 >
 >    * This pipeline references Salesforce account, opportunity, contact, and user objects.
 >
-> [Customer Reports](https://github.com/Dispensary-of-Hope/athena-queries/wiki/Customer-Reports)
+> 9. [Customer Reports](https://github.com/Dispensary-of-Hope/athena-queries/wiki/Customer-Reports)
 >
 >    * This pipeline is used in generating the customer reports.
 >
-> [Supply Chain](https://github.com/Dispensary-of-Hope/athena-queries/wiki/Supply-Chain)
+> 10. [Supply Chain](https://github.com/Dispensary-of-Hope/athena-queries/wiki/Supply-Chain)
 >
 >
 > 
-> [NE and AM Reports](https://github.com/Dispensary-of-Hope/athena-queries/wiki/NE-and-AM-Reports)
+> 11. [NE and AM Reports](https://github.com/Dispensary-of-Hope/athena-queries/wiki/NE-and-AM-Reports)
 >
 >
 > 
-> [Distribution](https://github.com/Dispensary-of-Hope/athena-queries/wiki/Distribution)
+> 12. [Distribution](https://github.com/Dispensary-of-Hope/athena-queries/wiki/Distribution)
 >
-> * This pipeline shows data relevant to overall distribution of products.
+>     * This pipeline shows data relevant to overall distribution of products.
 >
-> [IT and Analytics](https://github.com/Dispensary-of-Hope/athena-queries/wiki/IT-and-Analytics)
+> 13. [IT and Analytics](https://github.com/Dispensary-of-Hope/athena-queries/wiki/IT-and-Analytics)
 >
-> * This pipeline is used to generate reports for monitoring and tracking data in the new IT system.
+>     * This pipeline is used to generate reports for monitoring and tracking data in the new IT system.
 >
 
 
