@@ -8,15 +8,33 @@ The tables and views in this pipeline show site and health system utilization. T
 >
 > * Creates table from [sf_account](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Salesforce%20Pipeline/3_Create%20Tables/1_creating%20sf_account%20table%20using%20OpenCSVSerde.txt) and [sf_user](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Salesforce%20Pipeline/3_Create%20Tables/4_creating%20sf_user%20using%20OpenCSVSerde.txt) that shows health system and account information for all sites, including ones that are retired.
 >
-* [historical_doses_wac_shipped](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/AM%20_%20NE%20Pipeline/2_Create%20Table/5_create_historical_doses_wac_shipped.txt)
-* [historical_doses_wac_timestamp](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/AM%20_%20NE%20Pipeline/2_Create%20Table/6_create_historical_doses_wac_timestamp.txt)
-* [view_missing_quarterly_numbers](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/AM%20_%20NE%20Pipeline/3_Create_or_Replace_Views/10_create_view_missing_quarterly_numbers.txt)
-* [view_planned_usage_tracking_usage_tracking](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/AM%20_%20NE%20Pipeline/3_Create_or_Replace_Views/11_create_view_planned_usage.txt)
-* [view_planned_usage_tracking_currently_in_stock](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/AM%20_%20NE%20Pipeline/3_Create_or_Replace_Views/12_create_view_planned_usage_in_stock.txt)
-* [view_ehope_reports](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/AM%20_%20NE%20Pipeline/3_Create_or_Replace_Views/13_create_view_ehope_reports.txt)
-* [view_ne_exec_dashboard](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/AM%20_%20NE%20Pipeline/3_Create_or_Replace_Views/7_create_view_NE_exec_dashboard.txt)
-* [view_retired_active_sites](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/AM%20_%20NE%20Pipeline/3_Create_or_Replace_Views/8_create_view_retired_active_sites.txt)
-* [view_am_dashboard](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/AM%20_%20NE%20Pipeline/3_Create_or_Replace_Views/9_create_view_am_dashboard.txt)
+> [historical_doses_wac_shipped](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/AM%20_%20NE%20Pipeline/2_Create%20Table/5_create_historical_doses_wac_shipped.txt)
+>
+> * Creates table from S3 bucket - **[s3://historical-data-powerbi/historical_doses_wac_shipped/](https://s3.console.aws.amazon.com/s3/buckets/historical-data-powerbi?region=us-east-1&prefix=historical_doses_wac_shipped/&showversions=false)** - that shows all doses and WAC value shipped to accounts through 12/31/2018.
+>
+>    * This data was pulled from PowerBI to make up for difficulties in aggregating data prior to 2019.
+>
+> [historical_doses_wac_timestamp](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/AM%20_%20NE%20Pipeline/2_Create%20Table/6_create_historical_doses_wac_timestamp.txt)
+>
+> * Creates table from [historical_doses_wac_shipped](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/AM%20_%20NE%20Pipeline/2_Create%20Table/5_create_historical_doses_wac_shipped.txt) that shows all doses and WAC value shipped to accounts through 12/31/2018 and **includes timestamp values.**
+>
+> [view_missing_quarterly_numbers](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/AM%20_%20NE%20Pipeline/3_Create_or_Replace_Views/10_create_view_missing_quarterly_numbers.txt)
+>
+> * Creates table from [site_info](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Salesforce%20Pipeline/3_Create%20Tables/5_create_site_info.txt) and [quarterly_new](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Quarterly%20Numbers/2_Create%20Table/2_prod_create_quarterly_new.txt) that lists all sites that have not reported quarterly numbers for the most recent quarter.
+>
+>    * This table excludes sites that have joined after the 10th day of each quarter. 
+> 
+> [view_planned_usage_tracking_usage_tracking](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/AM%20_%20NE%20Pipeline/3_Create_or_Replace_Views/11_create_view_planned_usage.txt)
+>
+> [view_planned_usage_tracking_currently_in_stock](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/AM%20_%20NE%20Pipeline/3_Create_or_Replace_Views/12_create_view_planned_usage_in_stock.txt)
+>
+> [view_ehope_reports](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/AM%20_%20NE%20Pipeline/3_Create_or_Replace_Views/13_create_view_ehope_reports.txt)
+>
+> [view_ne_exec_dashboard](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/AM%20_%20NE%20Pipeline/3_Create_or_Replace_Views/7_create_view_NE_exec_dashboard.txt)
+>
+> [view_retired_active_sites](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/AM%20_%20NE%20Pipeline/3_Create_or_Replace_Views/8_create_view_retired_active_sites.txt)
+>
+> [view_am_dashboard](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/AM%20_%20NE%20Pipeline/3_Create_or_Replace_Views/9_create_view_am_dashboard.txt)
 
 ## Step Functions & Lambdas
 **Step function [refresh_ne_and_am_dashboards_production](https://console.aws.amazon.com/states/home?region=us-east-1#/statemachines/view/arn:aws:states:us-east-1:276910288805:stateMachine:refresh_ne_and_am_dashboards_production) runs in the order below:**
