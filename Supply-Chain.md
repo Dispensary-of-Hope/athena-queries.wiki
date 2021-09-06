@@ -69,19 +69,21 @@ The tables and views in this pipeline show donor activity and ordering trends. T
 >
 > [manufacturer_offers_past_year](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Supply%20Chain%20Pipeline/4_Create_Scott_s_Dashboard/6_mfg_offers_past_year.txt)
 >
->
+> * Creates table from [manufacturer_offers](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Supply%20Chain%20Pipeline/4_Create_Scott_s_Dashboard/1_create_offers.txt) that shows manufacturers that have offered donations in the past year.
 >
 > [purchase_2015_to_present](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Supply%20Chain%20Pipeline/6_Create_Donor_Receipts/3_create_purchase_2015_to_present.txt)
 >
->
+> * Creates table from S3 bucket - **[s3://finale-reports-bucket-prod/Finale Purchase Orders Export/](https://s3.console.aws.amazon.com/s3/buckets/finale-reports-bucket-prod?region=us-east-1&prefix=Finale+Purchase+Orders+Export/&showversions=false)** - that merges historical purchase order data with a purchase order export from Finale Inventory. 
 >
 > [donor_receipts](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Supply%20Chain%20Pipeline/6_Create_Donor_Receipts/4_create_donor_receipts.txt)
 >
->
+> * Creates table from [purchase_2015_to_present](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Supply%20Chain%20Pipeline/6_Create_Donor_Receipts/3_create_purchase_2015_to_present.txt), [sf_account](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Salesforce%20Pipeline/3_Create%20Tables/1_creating%20sf_account%20table%20using%20OpenCSVSerde.txt), and [sf_contact](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Salesforce%20Pipeline/3_Create%20Tables/3_creating%20sf_contact%20table%20using%20OpenCSVSerde.txt) that shows what has been received/purchased from each donor since 2015.
 >
 > [view_donor_report](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Supply%20Chain%20Pipeline/2_Create_Donor_Report/3_view_donor_report.txt)
 >
+> * Creates table from [donor_report_1](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Supply%20Chain%20Pipeline/2_Create_Donor_Report/2_donor_report1.txt), [drug_class_convert](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Supply%20Chain%20Pipeline/2_Create_Donor_Report/1c_create_drug_class_convert.txt), and [regular_donors](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Supply%20Chain%20Pipeline/2_Create_Donor_Report/1e_create_regular_donors.txt) that shows shipping and receiving order information linked to manufacturer and site since 2018.
 >
+>     * The union query replaces null total_doses and total_wac state values with "0". This allows for conditional formatting of zero values in Quicksight. The purpose is to fill in states on the map that are not receiving medications from each manufacturer.
 >
 > [view_ordering_tool](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Supply%20Chain%20Pipeline/3_Create_Ordering_Tool/2_create_view_ordering_tool_8.16.21.txt)
 >
