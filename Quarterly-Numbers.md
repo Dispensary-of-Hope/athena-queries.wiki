@@ -5,12 +5,15 @@ The quarterly numbers consist of 3 metrics that are reported by sites - total un
 ## Tables & Views in Athena
 > [quarterly_historical](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Quarterly%20Numbers/2_Create%20Table/create_quarterly_historical.txt)
 > * Creates table of historical quarterly number utilization from S3 Bucket - **[s3://quarterlynumbershistorical/](https://s3.console.aws.amazon.com/s3/buckets/quarterlynumbershistorical?region=us-east-1&tab=objects)**.
-> * This is a static table that does not have a lambda update. 
-> * This table is formatted the same as [quarterly_numbers](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Quarterly%20Numbers/2_Create%20Table/1_prod_create_quarterly_numbers.txt) in order to merge historical and new data through a union query. 
+>
+>     * This is a static table that does not have a lambda update. 
+>
+>     * This table is formatted the same as [quarterly_numbers](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Quarterly%20Numbers/2_Create%20Table/1_prod_create_quarterly_numbers.txt) in order to merge historical and new data through a union query. 
 >
 > [quarterly_numbers](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Quarterly%20Numbers/2_Create%20Table/1_prod_create_quarterly_numbers.txt)
 > * Creates a table that references new data quarterly number data stored in the [AWS RDS](https://aws.amazon.com/rds/) database. This database is populated as sites enter in utilization through the quarterly number app in BigCommerce.
-> * This table is formatted the same as [quarterly_historical](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Quarterly%20Numbers/2_Create%20Table/create_quarterly_historical.txt) in order to merge historical and new data through a union query. 
+>
+>     * This table is formatted the same as [quarterly_historical](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Quarterly%20Numbers/2_Create%20Table/create_quarterly_historical.txt) in order to merge historical and new data through a union query. 
 >
 > [quarterly_new](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Quarterly%20Numbers/2_Create%20Table/2_prod_create_quarterly_new.txt)
 > * Creates a table that merges [quarterly_historical](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Quarterly%20Numbers/2_Create%20Table/create_quarterly_historical.txt) and [quarterly_numbers](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Quarterly%20Numbers/2_Create%20Table/1_prod_create_quarterly_numbers.txt) to show both historical and new data.
