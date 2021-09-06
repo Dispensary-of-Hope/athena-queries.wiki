@@ -16,7 +16,7 @@ The tables and views in this pipeline show donor activity and ordering trends. T
 >
 > [drug_class_convert](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Supply%20Chain%20Pipeline/2_Create_Donor_Report/1c_create_drug_class_convert.txt)
 >
-> * Creates table from S3 bucket - **[s3://elsevier-exports/drug_class_convert/](https://s3.console.aws.amazon.com/s3/buckets/elsevier-exports?prefix=drug_class_convert/&region=us-east-1)** - that maps one primary drug class to an array of Parent2 drug classes per product.
+> * Creates table from S3 bucket - **[s3://elsevier-exports/drug_class_convert/](https://s3.console.aws.amazon.com/s3/buckets/elsevier-exports?prefix=drug_class_convert/&region=us-east-1)** - that maps one primary drug class to an array of Parent2 drug classes for each drug.
 >
 >    * Parent2 is the first tier drug class in the [therapeutic_concept_tree_denorm](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Elsevier%20GSD%20Pipeline/2_Create%20Table/12_create_therapeutic_concept_tree_denorm.txt) table
 >
