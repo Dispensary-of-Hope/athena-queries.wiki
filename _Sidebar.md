@@ -1,6 +1,6 @@
 [Home](https://github.com/Dispensary-of-Hope/athena-queries/wiki/Home)
 
-#### Athena Queries, Step Functions, and Lambdas
+#### Athena Queries, Lambdas, & Step Functions
 1. [Sales Orders 2015 to Present](https://github.com/Dispensary-of-Hope/athena-queries/wiki/Sales-Orders-2015-to-Present)
 2. [All Orders 2017 to Present](https://github.com/Dispensary-of-Hope/athena-queries/wiki/All-Orders-2017-to-Present)
 3. [BundleB2B Orders and Products](https://github.com/Dispensary-of-Hope/athena-queries/wiki/BundleB2B-Orders-and-Products)
