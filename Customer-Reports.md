@@ -12,7 +12,8 @@ Views in this pipeline were used to create the customer reports. Company_id is u
 >
 > [view_insulin_donation_order](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Customer%20Report%20Pipeline/view_insulin_donation_order.txt)
 > * Creates table from [orders_with_companyid](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Sales%20Orders%202015%20to%20Present/2_Create%20Table/2_orders_with_companyid.txt) showing insulin utilization per account.
-> * The insulin True/False field was used to filter to only insulin products.
+>
+>     * The insulin True/False field was used to filter to only insulin products.
 >
 > [view_orders_by_date](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Customer%20Report%20Pipeline/view_orders_by_date.txt)
 > * Creates table from [orders_with_companyid](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Sales%20Orders%202015%20to%20Present/2_Create%20Table/2_orders_with_companyid.txt) showing the number of NDCs each site ordered by date.
