@@ -26,9 +26,20 @@ The tables and views in this pipeline show site and health system utilization. T
 > 
 > [view_planned_usage_tracking_usage_tracking](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/AM%20_%20NE%20Pipeline/3_Create_or_Replace_Views/11_create_view_planned_usage.txt)
 >
+> * Creates table from [donor_report_1](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Supply%20Chain%20Pipeline/2_Create_Donor_Report/2_donor_report1.txt) that shows site ordering trends of Planned vs. Excess inventory. 
+>
+>     * For the purpose of this report, Mylan products were labeled as "Planned" and non-Mylan products were labeled as "Excess".
+>
+>
 > [view_planned_usage_tracking_currently_in_stock](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/AM%20_%20NE%20Pipeline/3_Create_or_Replace_Views/12_create_view_planned_usage_in_stock.txt)
 >
+> * Creates table from [view_inventory_master](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Finale%20Inventory%20Pipeline/2_Create%20Table/3_create_view_inventory_master_8.16.21.txt) that shows Planned products currently in inventory.
+>
+>     * For the purpose of this report, Mylan products were labeled as "Planned" and non-Mylan products were labeled as "Excess".
+>
 > [view_ehope_reports](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/AM%20_%20NE%20Pipeline/3_Create_or_Replace_Views/13_create_view_ehope_reports.txt)
+>
+> * Creates table from [donor_report_1](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Supply%20Chain%20Pipeline/2_Create_Donor_Report/2_donor_report1.txt), [site_info](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Salesforce%20Pipeline/3_Create%20Tables/5_create_site_info.txt), [view_inventory_master](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Finale%20Inventory%20Pipeline/2_Create%20Table/3_create_view_inventory_master_8.16.21.txt), [regular_donors](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Supply%20Chain%20Pipeline/2_Create_Donor_Report/1e_create_regular_donors.txt), [view_elsevier_drugclass_convert](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Elsevier%20GSD%20Pipeline/2_Create%20Table/16_prod_elsevier_3_drugclass_convert_8.4.21.txt), and [quarterly_new](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Quarterly%20Numbers/2_Create%20Table/2_prod_create_quarterly_new.txt) that shows site specific information, quarterly numbers, and distribution/sales.   
 >
 > [view_ne_exec_dashboard](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/AM%20_%20NE%20Pipeline/3_Create_or_Replace_Views/7_create_view_NE_exec_dashboard.txt)
 >
