@@ -1,4 +1,4 @@
-Queries in this pipeline are primarily referenced in the supply chain reports.
+The tables and views in this pipeline show donor activity and ordering trends. These are primarily referenced in the supply chain reports.
 
 ## Tables & Views in Athena
 > [historical_donations](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Supply%20Chain%20Pipeline/2_Create_Donor_Report/1a_create_historical_donations.txt)
