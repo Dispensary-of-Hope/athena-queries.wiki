@@ -3,7 +3,8 @@ The tables and views in this pipeline are used to generate reports for monitorin
 ## Tables & Views in Athena
 > [missing_drugclass_bigcommerce](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/IT%20_%20Analytics%20Pipeline/2_create_missing_drugclass_bigcommerce.txt)
 > * Creates table that shows NDCs with missing drug classes in BigCommerce. Products without assigned drug classes will not show up in the BigCommerce store and will need to be manually updated.
-> * Table created from BigCommerce export in S3 Bucket - **[s3://bigcommerce-products-production/](https://s3.console.aws.amazon.com/s3/buckets/bigcommerce-products-production?region=us-east-1&tab=objects)** 
+>
+>     * Table created from BigCommerce export in S3 Bucket - **[s3://bigcommerce-products-production/](https://s3.console.aws.amazon.com/s3/buckets/bigcommerce-products-production?region=us-east-1&tab=objects)** 
 >
 > [view_missing_drugclass](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/IT%20_%20Analytics%20Pipeline/3_create_view_missing_drugclass.txt)
 > * Creates table that shows NDCs without assigned drug classes in both Finale and BigCommerce
