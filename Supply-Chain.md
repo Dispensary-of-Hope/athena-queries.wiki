@@ -24,7 +24,11 @@ The tables and views in this pipeline show donor activity and ordering trends. T
 >
 > [donor_id_finale](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Supply%20Chain%20Pipeline/2_Create_Donor_Report/1d_donor_id_finale.txt)
 >
+> * Creates table that shows donor_id values for all NDCs received to date.
 >
+>    * The lot_id is formatted slightly differently in the Finale export compared to historical data. _(Ex: historical = Mfg: **07**/31/2023 D357992A vs. Finale export = Mfg: **7**/31/2023 D357992A)_. 
+>
+>    * This query accounts for differences in lot_id formatting and considers all unique combinations of product_id, lot_id, and donor_id.
 >
 > [regular_donors](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Supply%20Chain%20Pipeline/2_Create_Donor_Report/1e_create_regular_donors.txt)
 >
