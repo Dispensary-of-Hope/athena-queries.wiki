@@ -4,8 +4,10 @@ The tables and views in this pipeline show donor activity and ordering trends. T
 > [historical_donations](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Supply%20Chain%20Pipeline/2_Create_Donor_Report/1a_create_historical_donations.txt)
 >
 > * Creates table from S3 bucket - **[s3://historical-data-powerbi/historical_donations/](https://s3.console.aws.amazon.com/s3/buckets/historical-data-powerbi?region=us-east-1&prefix=historical_donations/&showversions=false)** - to show aggregate doses donated per manufacturer prior to 2018.
-> * This data was pulled from PowerBI to make up for difficulties in aggregating data prior to 2018. 
-> * This table is merged with [view_donor_report](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Supply%20Chain%20Pipeline/2_Create_Donor_Report/3_view_donor_report.txt) to create [donor_total_doses](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Supply%20Chain%20Pipeline/2_Create_Donor_Report/4_donor_total_doses.txt).
+>
+>     * This data was pulled from PowerBI to make up for difficulties in aggregating data prior to 2018. 
+>
+>     * This table is merged with [view_donor_report](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Supply%20Chain%20Pipeline/2_Create_Donor_Report/3_view_donor_report.txt) to create [donor_total_doses](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Supply%20Chain%20Pipeline/2_Create_Donor_Report/4_donor_total_doses.txt).
 >
 > [date_table](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Supply%20Chain%20Pipeline/2_Create_Donor_Report/1b_create_date_table.txt)
 >
@@ -14,7 +16,11 @@ The tables and views in this pipeline show donor activity and ordering trends. T
 >
 > [drug_class_convert](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Supply%20Chain%20Pipeline/2_Create_Donor_Report/1c_create_drug_class_convert.txt)
 >
+> * Creates table from S3 bucket - **[s3://elsevier-exports/drug_class_convert/](https://s3.console.aws.amazon.com/s3/buckets/elsevier-exports?prefix=drug_class_convert/&region=us-east-1)** - that maps one primary drug class to an array of Parent2 drug classes per product.
 >
+>    * Parent2 is the first tier drug class in the [therapeutic_concept_tree_denorm](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Elsevier%20GSD%20Pipeline/2_Create%20Table/12_create_therapeutic_concept_tree_denorm.txt) table
+>
+>    * Every unique drug (name, strength, dosage form) should map to one drug class to prevent duplicate values. However, sometimes drugs can fall under more than one drug class. To prevent duplicates, this table maps the first tier drug class in Elsevier back to one value instead of multiple.
 >
 > [donor_id_finale](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Supply%20Chain%20Pipeline/2_Create_Donor_Report/1d_donor_id_finale.txt)
 >
