@@ -48,17 +48,20 @@ The tables and views in this pipeline show donor activity and ordering trends. T
 >
 > [distribution_receiving_destruction](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Supply%20Chain%20Pipeline/3_Create_Ordering_Tool/1_create_distribution_receiving_destruction_8.4.21.txt)
 >
-> * Creates table from [orders_historical_finale_timestamp](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/All%20Orders%202017%20to%20Present%20Pipeline/2_Create%20Table/3_create_orders_historical_finale_timestamp.txt) that shows distribution, receiving, and destruction side by side in one table.
+> * Creates table from [orders_historical_finale_timestamp](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/All%20Orders%202017%20to%20Present%20Pipeline/2_Create%20Table/3_create_orders_historical_finale_timestamp.txt) that shows distribution, receiving, and destruction side by side.
 >
 >    * Data prior to 2019 is excluded since several null NDC values exist prior to that time period.
 >
 > [manufacturer_offers](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Supply%20Chain%20Pipeline/4_Create_Scott_s_Dashboard/1_create_offers.txt)
+> * Creates table from S3 bucket - **[s3://historical-data-powerbi/offers/](https://s3.console.aws.amazon.com/s3/buckets/historical-data-powerbi?region=us-east-1&prefix=offers/&showversions=false)** - that shows all manufacturer offers to date.
 >
->
->
+>    * Data updated regularly in Excel file titled, _"All short dated offers running total"_. This file is converted to .csv and manually uploaded to S3 by the IT team.
+>    
 > [scotts_db_1](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Supply%20Chain%20Pipeline/4_Create_Scott_s_Dashboard/2_create%20scotts_db_1.txt)
 >
+> * Creates table from [iqvia_target_primary](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/IQVIA%20Target%20Primary%20Pipeline/2_Create%20Table/create_iqvia_target_primary.txt) and [view_inventory_master](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Finale%20Inventory%20Pipeline/2_Create%20Table/3_create_view_inventory_master_8.16.21.txt) that shows target list and primary/flex total products broken down by priority.
 >
+>    * Primary, flex, and target list totals are listed as separate field values in the category column.
 >
 > [at_risk_donors](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Supply%20Chain%20Pipeline/4_Create_Scott_s_Dashboard/5_at_risk_donors.txt)
 >
