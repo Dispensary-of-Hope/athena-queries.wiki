@@ -40,7 +40,7 @@
 >
 > 10. [Supply Chain](https://github.com/Dispensary-of-Hope/athena-queries/wiki/Supply-Chain)
 >
->     * The tables and views in this pipeline show donor activity and ordering trends. These are primarily referenced in the supply chain reports.
+>     * This pipeline is primarily referenced in the supply chain reports which show donor activity and ordering trends.
 
 > 
 > 11. [NE and AM Reports](https://github.com/Dispensary-of-Hope/athena-queries/wiki/NE-and-AM-Reports)
