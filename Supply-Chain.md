@@ -106,6 +106,11 @@ The tables and views in this pipeline show donor activity and ordering trends. T
 >    * The _On Hand % of Par Level_ compares current in-stock amounts to the past 6 months of distribution.
 >
 > [view_insulin_tracker](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Supply%20Chain%20Pipeline/7_Create_Insulin_Tracker/1_create_view_insulin_tracker.txt)
+>
+> * Creates table from [orders_with_companyid](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Sales%20Orders%202015%20to%20Present/2_Create%20Table/2_orders_with_companyid.txt) and [sf_account](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Salesforce%20Pipeline/3_Create%20Tables/1_creating%20sf_account%20table%20using%20OpenCSVSerde.txt) that shows changes in insulin distribution/sales month-over-month.
+>
+>    * The union query replaces null values with zeroes for all possible date, site, and drug combinations. Replacing nulls with zeroes allows for more accurate month-over-month calculations in Quicksight.
+> 
 
 ## Step Functions & Lambdas
 **Step function [refresh_donor_receipts_production](https://console.aws.amazon.com/states/home?region=us-east-1#/statemachines/view/arn:aws:states:us-east-1:276910288805:stateMachine:refresh_donor_receipts_production) runs in the order below:**
