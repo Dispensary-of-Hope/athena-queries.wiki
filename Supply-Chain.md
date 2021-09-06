@@ -81,17 +81,19 @@ The tables and views in this pipeline show donor activity and ordering trends. T
 >
 > [view_donor_report](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Supply%20Chain%20Pipeline/2_Create_Donor_Report/3_view_donor_report.txt)
 >
-> * Creates table from [donor_report_1](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Supply%20Chain%20Pipeline/2_Create_Donor_Report/2_donor_report1.txt), [drug_class_convert](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Supply%20Chain%20Pipeline/2_Create_Donor_Report/1c_create_drug_class_convert.txt), and [regular_donors](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Supply%20Chain%20Pipeline/2_Create_Donor_Report/1e_create_regular_donors.txt) that shows shipping and receiving order information linked to manufacturer and site since 2018.
+> * Creates table from [donor_report_1](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Supply%20Chain%20Pipeline/2_Create_Donor_Report/2_donor_report1.txt), [drug_class_convert](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Supply%20Chain%20Pipeline/2_Create_Donor_Report/1c_create_drug_class_convert.txt), and [regular_donors](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Supply%20Chain%20Pipeline/2_Create_Donor_Report/1e_create_regular_donors.txt) that shows manufacturer and site distribution/sales and receiving/purchases since 2018. 
 >
 >     * The union query replaces null total_doses and total_wac state values with "0". This allows for conditional formatting of zero values in Quicksight. The purpose is to fill in states on the map that are not receiving medications from each manufacturer.
 >
 > [view_ordering_tool](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Supply%20Chain%20Pipeline/3_Create_Ordering_Tool/2_create_view_ordering_tool_8.16.21.txt)
 >
+> * Creates table from [distribution_receiving_destruction](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Supply%20Chain%20Pipeline/3_Create_Ordering_Tool/1_create_distribution_receiving_destruction_8.4.21.txt), [view_inventory_master](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Finale%20Inventory%20Pipeline/2_Create%20Table/3_create_view_inventory_master_8.16.21.txt), and [view_elsevier_drugclass_convert](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Elsevier%20GSD%20Pipeline/2_Create%20Table/16_prod_elsevier_3_drugclass_convert_8.4.21.txt) that shows distribution, receiving, destruction, inventory, and current purchase orders side by side. 
 >
+>     * [distribution_receiving_destruction](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Supply%20Chain%20Pipeline/3_Create_Ordering_Tool/1_create_distribution_receiving_destruction_8.4.21.txt) and [view_inventory_master](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Finale%20Inventory%20Pipeline/2_Create%20Table/3_create_view_inventory_master_8.16.21.txt) joined on both product_id and lot_id to prevent duplicates.
 >
 > [view_scotts_db](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Supply%20Chain%20Pipeline/4_Create_Scott_s_Dashboard/3_create_view_scotts_db.txt)
 >
->
+> * Creates table from [scotts_db_1](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Supply%20Chain%20Pipeline/4_Create_Scott_s_Dashboard/2_create%20scotts_db_1.txt) that shows the number of target list and primary/flex unique products broken down by priority and in stock values.
 >
 > [view_target_list_products](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Supply%20Chain%20Pipeline/4_Create_Scott_s_Dashboard/4_view_target_list_products.txt)
 >
