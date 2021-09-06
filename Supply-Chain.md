@@ -24,7 +24,7 @@ The tables and views in this pipeline show donor activity and ordering trends. T
 >
 > [donor_id_finale](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Supply%20Chain%20Pipeline/2_Create_Donor_Report/1d_donor_id_finale.txt)
 >
-> * Creates table that shows donor_id values for all NDCs received to date.
+> * Creates table from [orders_historical_finale_timestamp](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/All%20Orders%202017%20to%20Present%20Pipeline/2_Create%20Table/3_create_orders_historical_finale_timestamp.txt) that shows donor_id values for all NDCs received to date.
 >
 >    * The lot_id is formatted slightly differently in the Finale export compared to historical data. _(Ex: historical = Mfg: **07**/31/2023 D357992A vs. Finale export = Mfg: **7**/31/2023 D357992A)_. 
 >
@@ -65,7 +65,7 @@ The tables and views in this pipeline show donor activity and ordering trends. T
 >
 > [at_risk_donors](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Supply%20Chain%20Pipeline/4_Create_Scott_s_Dashboard/5_at_risk_donors.txt)
 >
->
+> * Creates table from [regular_donors](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Supply%20Chain%20Pipeline/2_Create_Donor_Report/1e_create_regular_donors.txt) and [view_donor_report](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Supply%20Chain%20Pipeline/2_Create_Donor_Report/3_view_donor_report.txt) that shows donors that have not donated in the past 9 months
 >
 > [manufacturer_offers_past_year](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Supply%20Chain%20Pipeline/4_Create_Scott_s_Dashboard/6_mfg_offers_past_year.txt)
 >
