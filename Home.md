@@ -45,7 +45,7 @@
 > 
 > 11. [NE and AM Reports](https://github.com/Dispensary-of-Hope/athena-queries/wiki/NE-and-AM-Reports)
 >
->
+>     * The tables and views in this pipeline show site and health system utilization. These are primarily referenced in the account management and network expansion reports.
 > 
 > 12. [Distribution](https://github.com/Dispensary-of-Hope/athena-queries/wiki/Distribution)
 >
