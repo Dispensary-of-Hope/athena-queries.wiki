@@ -4,6 +4,8 @@ This Wiki can be used to find documentation on each component of the new DoH IT 
 
 ## Athena ETL Pipelines
 
+The ETL Pipelines listed below include Queries, Lambdas, and Step Functions that are used in AWS Athena. 
+
 > 1. [Sales Orders 2015 to Present](https://github.com/Dispensary-of-Hope/athena-queries/wiki/Sales-Orders-2015-to-Present)
 >
 >    * This pipeline shows **only distribution/sales orders** on or after 1/1/2015 and do not include receiving/purchase data. Fields listed in these tables after 'insulin' are historical reference values and **are not included** in the new data. These fields will eventually be removed once no longer needed for reference.
