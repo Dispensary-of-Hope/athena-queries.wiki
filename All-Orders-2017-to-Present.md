@@ -6,6 +6,8 @@ Tables in this pipeline show **both distribution/sales and receiving/purchase or
  <img src="https://github.com/Dispensary-of-Hope/athena-queries/blob/main/Athena%20ETL%20LucidChart/All_Orders_2017_to_Present.png?raw=true" width="700">
 </p>
 
+* See more details [here](https://lucid.app/lucidchart/invitations/accept/inv_e47d9283-3b02-45b9-92c4-8784133cad51).
+
 ## Tables & Views in Athena
 
 > [orders_historical_finale](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/All%20Orders%202017%20to%20Present%20Pipeline/2_Create%20Table/1_create_orders_historical_finale.txt)
