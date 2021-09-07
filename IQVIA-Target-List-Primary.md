@@ -11,7 +11,7 @@
 >
 >    * The field **target_list_product** represents each unique item found on the target list regardless of brand/generic status or dosage form (tablet vs. capsule). This value is mapped in the IQVIA portal.
 >
->    * The field **priority** refers to the importance of each product in sourcing as determined by the target list (P1 > P3 > P3). This value is mapped in the IQVIA portal.
+>    * The field **priority** refers to the importance of each product in sourcing as determined by the target list (P1 > P3 > P3). This value is mapped to show each target list NDC on the market the IQVIA portal.
 >
 >    * The field **primary** refers to the consistency of donations. If a product is primary on the charitable formulary, then this field value will be listed as "yes". This value is manually added to the IQVIA export.
 >
