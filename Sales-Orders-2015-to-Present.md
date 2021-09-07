@@ -1,5 +1,14 @@
 Tables in this pipeline show **only distribution/sales orders** on or after 1/1/2015 and do not include receiving/purchase data. Fields listed in these tables after 'insulin' are historical reference values and **are not included** in the new data. These fields will eventually be removed once no longer needed for reference.
 
+## Athena ETL Overview
+
+<p align="center">
+ <img src="https://github.com/Dispensary-of-Hope/athena-queries/blob/main/Athena%20ETL%20LucidChart/Sales_Orders_2015_to_Present.png?raw=true" width="700">
+</p>
+
+* See more details [here](https://lucid.app/lucidchart/invitations/accept/inv_e47d9283-3b02-45b9-92c4-8784133cad51).
+
+
 ## Tables in Athena
 
 > [orders_2015_to_present](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Sales%20Orders%202015%20to%20Present/2_Create%20Table/1_create_orders_2015_to_present.txt)
