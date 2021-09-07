@@ -4,7 +4,7 @@ This Wiki can be used to find documentation on each component of the new DoH IT 
 
 ## Athena ETL Pipelines
 
-The ETL Pipelines listed below include Queries, Lambdas, and Step Functions that are used in AWS Athena. 
+The ETL Pipelines listed below include SQL queries, lambdas, and step functions that are used to create tables and views in AWS Athena. 
 
 > 1. [Sales Orders 2015 to Present](https://github.com/Dispensary-of-Hope/athena-queries/wiki/Sales-Orders-2015-to-Present)
 >
