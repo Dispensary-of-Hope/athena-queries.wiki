@@ -1,6 +1,6 @@
 Tables and views in this pipeline reference data from Finale Inventory. 
 
-## Athen ETL Overview
+## Athena ETL Overview
 
 <p align="center">
  <img src="https://github.com/Dispensary-of-Hope/athena-queries/blob/main/Athena%20ETL%20LucidChart/Finale_Inventory.png?raw=true" width="700">
