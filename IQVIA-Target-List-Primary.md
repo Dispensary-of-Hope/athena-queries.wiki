@@ -3,7 +3,7 @@
 ## Athena ETL Overview
 
 <p align="center">
- <https://github.com/Dispensary-of-Hope/athena-queries/blob/main/Athena%20ETL%20LucidChart/IQVIA_Target_Primary.png?raw=true" width="700">
+ <img src="https://github.com/Dispensary-of-Hope/athena-queries/blob/main/Athena%20ETL%20LucidChart/IQVIA_Target_Primary.png?raw=true" width="700">
 </p>
 
 * See more details [here](https://lucid.app/lucidchart/invitations/accept/inv_e47d9283-3b02-45b9-92c4-8784133cad51).
