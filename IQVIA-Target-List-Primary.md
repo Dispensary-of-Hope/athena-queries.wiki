@@ -1,5 +1,13 @@
 [IQVIA SMART NSP - US Edition](https://github.com/Dispensary-of-Hope/doh-documentation/blob/745040f1fa19f4831172c2e3183b025a70ad6b6a/IQVIA%20Documentation/SMART%20US%20Edition%20UserGuide_2019.pdf) is a database showing manufacturer sales for each NDC currently on the market. Tables in this pipeline combine product information of NDCs not found in Elsevier with IQVIA data mapped to the target list and charitable formulary. This pipeline is updated manually every quarter.
 
+## Athena ETL Overview
+
+<p align="center">
+ <https://github.com/Dispensary-of-Hope/athena-queries/blob/main/Athena%20ETL%20LucidChart/IQVIA_Target_Primary.png?raw=true" width="700">
+</p>
+
+* See more details [here](https://lucid.app/lucidchart/invitations/accept/inv_e47d9283-3b02-45b9-92c4-8784133cad51).
+
 ## Tables in Athena
 > [iqvia_target_primary](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/IQVIA%20Target%20Primary%20Pipeline/2_Create%20Table/create_iqvia_target_primary.txt)
 >
