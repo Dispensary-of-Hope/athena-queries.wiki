@@ -2,8 +2,9 @@ Tables in this pipeline show **both distribution/sales and receiving/purchase or
 
 ## Athena ETL Overview
 
-<img src="https://github.com/Dispensary-of-Hope/athena-queries/blob/main/Athena%20ETL%20LucidChart/All_Orders_2017_to_Present.png?raw=true" width="600">
-
+<p align="center">
+ <img src="https://github.com/Dispensary-of-Hope/athena-queries/blob/main/Athena%20ETL%20LucidChart/All_Orders_2017_to_Present.png?raw=true" width="500">
+</p>
 
 ## Tables & Views in Athena
 
