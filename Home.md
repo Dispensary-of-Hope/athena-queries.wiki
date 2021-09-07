@@ -1,4 +1,6 @@
-### Welcome to the athena-queries wiki!
+### Welcome to the DoH IT System Wiki!
+
+This Wiki can be used to find documentation on each component of the new DoH IT system. Sections currently available include: Athena ETL Pipelines.
 
 ## Athena ETL Pipelines
 
