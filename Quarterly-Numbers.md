@@ -2,6 +2,16 @@ The tables and views in this pipeline show both historical and new quarterly num
 
 The quarterly numbers consist of 3 metrics that are reported by sites - total unique patients, total 30-day fills, and total patient encounters per quarter. Sites are required to submit these metrics by the 10th day following the quarter being reported (Ex: Q1 numbers should be submitted by 4/10).
 
+## Athena ETL Overview
+
+<p align="center">
+ <img src="https://github.com/Dispensary-of-Hope/athena-queries/blob/main/Athena%20ETL%20LucidChart/Quarterly_Numbers.png?raw=true" width="600">
+<b> 
+<p align="center">
+See more details in <a href="https://lucid.app/lucidchart/invitations/accept/inv_e47d9283-3b02-45b9-92c4-8784133cad51">Lucidchart</a> 
+</b><br>
+</p>
+
 ## Tables & Views in Athena
 > [quarterly_historical](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Quarterly%20Numbers/2_Create%20Table/create_quarterly_historical.txt)
 > * Creates table of historical quarterly number utilization from S3 Bucket - **[s3://quarterlynumbershistorical/](https://s3.console.aws.amazon.com/s3/buckets/quarterlynumbershistorical?region=us-east-1&tab=objects)**.
