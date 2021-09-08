@@ -3,10 +3,12 @@ Tables and views in this pipeline reference data from Finale Inventory.
 ## Athena ETL Overview
 
 <p align="center">
- <img src="https://github.com/Dispensary-of-Hope/athena-queries/blob/main/Athena%20ETL%20LucidChart/Finale_Inventory.png?raw=true" width="700">
+ <img src="https://github.com/Dispensary-of-Hope/athena-queries/blob/main/Athena%20ETL%20LucidChart/Finale_Inventory.png?raw=true" width="600">
+<b> 
+<p align="center">
+See more details in <a href="https://lucid.app/lucidchart/invitations/accept/inv_e47d9283-3b02-45b9-92c4-8784133cad51">Lucidchart</a> 
+</b><br>
 </p>
-
-* See more details [here](https://lucid.app/lucidchart/invitations/accept/inv_e47d9283-3b02-45b9-92c4-8784133cad51).
 
 ## Tables & Views in Athena
 > [finale_inventory](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Finale%20Inventory%20Pipeline/2_Create%20Table/2_create_finale_inventory_prod_8.4.21.txt)
