@@ -1,5 +1,15 @@
 The tables and views in this pipeline show site and health system utilization. These are primarily referenced in the account management and network expansion reports.
 
+## Athena ETL Overview
+
+<p align="center">
+ <img src="https://github.com/Dispensary-of-Hope/athena-queries/blob/main/Athena%20ETL%20LucidChart/AM_and_NE_reports.png?raw=true" width="600">
+<b> 
+<p align="center">
+See more details in <a href="https://lucid.app/lucidchart/invitations/accept/inv_e47d9283-3b02-45b9-92c4-8784133cad51">Lucidchart</a> 
+</b><br>
+</p>
+
 ## Tables & Views in Athena
 > [ne_exec_db_totals](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/AM%20_%20NE%20Pipeline/2_Create%20Table/3_create_ne_exec_db_totals.txt)
 > * Creates table from [quarterly_new](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Quarterly%20Numbers/2_Create%20Table/2_prod_create_quarterly_new.txt), [view_quarterly_numbers](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Quarterly%20Numbers/2_Create%20Table/3_prod_view_quarterly_numbers.txt), and [site_info](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Salesforce%20Pipeline/3_Create%20Tables/5_create_site_info.txt) that shows quarterly number totals of each health system. This compares product utilization during the first year of the program to total utilization since joining. 
