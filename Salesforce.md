@@ -5,10 +5,12 @@ Skyvia is used to pull in fields directly from Salesforce objects and store in S
 ## Athena ETL Overview
 
 <p align="center">
- <img src="https://github.com/Dispensary-of-Hope/athena-queries/blob/main/Athena%20ETL%20LucidChart/Salesforce.png?raw=true" width="700">
+ <img src="https://github.com/Dispensary-of-Hope/athena-queries/blob/main/Athena%20ETL%20LucidChart/Salesforce.png?raw=true" width="600">
+<b> 
+<p align="center">
+See more details in <a href="https://lucid.app/lucidchart/invitations/accept/inv_e47d9283-3b02-45b9-92c4-8784133cad51">Lucidchart</a> 
+</b><br>
 </p>
-
-* See more details [here](https://lucid.app/lucidchart/invitations/accept/inv_e47d9283-3b02-45b9-92c4-8784133cad51).
 
 ## Tables in Athena
 > [sf_account](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Salesforce%20Pipeline/3_Create%20Tables/1_creating%20sf_account%20table%20using%20OpenCSVSerde.txt)
