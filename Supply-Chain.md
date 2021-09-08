@@ -1,5 +1,15 @@
 The tables and views in this pipeline show donor activity and ordering trends. These are primarily referenced in the supply chain reports.
 
+## Athena ETL Overview
+
+<p align="center">
+ <img src="https://github.com/Dispensary-of-Hope/athena-queries/blob/main/Athena%20ETL%20LucidChart/Supply_Chain.png?raw=true" width="600">
+<b> 
+<p align="center">
+See more details in <a href="https://lucid.app/lucidchart/invitations/accept/inv_e47d9283-3b02-45b9-92c4-8784133cad51">Lucidchart</a> 
+</b><br>
+</p>
+
 ## Tables & Views in Athena
 > [historical_donations](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Supply%20Chain%20Pipeline/2_Create_Donor_Report/1a_create_historical_donations.txt)
 >
