@@ -4,10 +4,11 @@ Tables in this pipeline show **only distribution/sales orders** on or after 1/1/
 
 <p align="center">
  <img src="https://github.com/Dispensary-of-Hope/athena-queries/blob/main/Athena%20ETL%20LucidChart/Sales_Orders_2015_to_Present.png?raw=true" width="600">
+<b> 
+<p align="center">
+See more details in <a href="https://lucid.app/lucidchart/invitations/accept/inv_e47d9283-3b02-45b9-92c4-8784133cad51">Lucidchart</a> 
+</b><br>
 </p>
-
-* See more details in [Lucidchart](https://lucid.app/lucidchart/invitations/accept/inv_e47d9283-3b02-45b9-92c4-8784133cad51).
-
 
 ## Tables in Athena
 
