@@ -3,10 +3,12 @@ Tables in this pipeline show **both distribution/sales and receiving/purchase or
 ## Athena ETL Overview
 
 <p align="center">
- <img src="https://github.com/Dispensary-of-Hope/athena-queries/blob/main/Athena%20ETL%20LucidChart/All_Orders_2017_to_Present.png?raw=true" width="700">
+ <img src="https://github.com/Dispensary-of-Hope/athena-queries/blob/main/Athena%20ETL%20LucidChart/All_Orders_2017_to_Present.png?raw=true" width="600">
+<b> 
+<p align="center">
+See more details in <a href="https://lucid.app/lucidchart/invitations/accept/inv_e47d9283-3b02-45b9-92c4-8784133cad51">Lucidchart</a> 
+</b><br>
 </p>
-
-* See more details [here](https://lucid.app/lucidchart/invitations/accept/inv_e47d9283-3b02-45b9-92c4-8784133cad51).
 
 ## Tables & Views in Athena
 
