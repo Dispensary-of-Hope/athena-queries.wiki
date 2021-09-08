@@ -2,6 +2,16 @@
 
 See the [Elsevier Product ERD](https://github.com/Dispensary-of-Hope/doh-documentation/blob/c2762742574326ed641cac29fdb657b27ceb4d61/Elsevier/ServiceAPI-Docs/ERDs/Product_Export_Flat_File.pdf) and [Elsevier Product API](https://github.com/Dispensary-of-Hope/doh-documentation/blob/c2762742574326ed641cac29fdb657b27ceb4d61/Elsevier/ServiceAPI-Docs/API_Docs/GSDD5_API_ProductPkgListDetail.pdf) for more details.
 
+## Athena ETL Overview
+
+<p align="center">
+ <img src="https://github.com/Dispensary-of-Hope/athena-queries/blob/main/Athena%20ETL%20LucidChart/Elsevier_GSD.png?raw=true" width="600">
+<b> 
+<p align="center">
+See more details in <a href="https://lucid.app/lucidchart/invitations/accept/inv_e47d9283-3b02-45b9-92c4-8784133cad51">Lucidchart</a> 
+</b><br>
+</p>
+
 ## Tables & Views in Athena
 **Creates tables found in S3 bucket - **[s3://elsevier-exports/exports-folder/](https://s3.console.aws.amazon.com/s3/buckets/elsevier-exports?region=us-east-1&prefix=exports-folder/&showversions=false)****
 > [brand_generic_status](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Elsevier%20GSD%20Pipeline/2_Create%20Table/1_create_brand_generic_status.txt)
