@@ -1,5 +1,15 @@
 Views in this pipeline were used to create the customer reports. Company_id is used for user authentication in BigCommerce and must be included when showing site specific information. 
 
+## Athena ETL Overview
+
+<p align="center">
+ <img src="https://github.com/Dispensary-of-Hope/athena-queries/blob/main/Athena%20ETL%20LucidChart/Customer_Reports.png?raw=true" width="600">
+<b> 
+<p align="center">
+See more details in <a href="https://lucid.app/lucidchart/invitations/accept/inv_e47d9283-3b02-45b9-92c4-8784133cad51">Lucidchart</a> 
+</b><br>
+</p>
+
 ## Views in Athena
 > [view_available_inventory](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Customer%20Report%20Pipeline/view_available_inventory.txt)
 > * Creates table from [view_inventory_master](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Finale%20Inventory%20Pipeline/2_Create%20Table/3_create_view_inventory_master_8.16.21.txt) showing the quantity available to order for each NDC11.
