@@ -1,7 +1,7 @@
 Views in this pipeline were used to create the customer reports. Company_id is used for user authentication in BigCommerce and must be included when showing site specific information. 
 
 ## Athena ERD & ETL Pipeline Overview
-<p align="center">
+<p align="left">
  <img src="https://github.com/Dispensary-of-Hope/athena-queries/blob/main/Athena%20ETL%20LucidChart/Customer_Reports_ERD.png?raw=true" width="500"><img src="https://github.com/Dispensary-of-Hope/athena-queries/blob/main/Athena%20ETL%20LucidChart/Customer_Reports.png?raw=true" width="500">
  
 <p align="center">
