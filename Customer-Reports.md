@@ -6,8 +6,9 @@ See more details in <a href="https://lucid.app/lucidchart/invitations/accept/inv
 </b><br>
 </p>
 <p align="center">
- <img src="https://github.com/Dispensary-of-Hope/athena-queries/blob/main/Athena%20ETL%20LucidChart/Customer_reports_ERD.png?raw=true" width=800">
-<img src="https://github.com/Dispensary-of-Hope/athena-queries/blob/main/Athena%20ETL%20LucidChart/Customer_Reports.png?raw=true" width="800">
+<img src="https://github.com/Dispensary-of-Hope/athena-queries/blob/main/Athena%20ETL%20LucidChart/Customer_Reports.png?raw=true" width="700">
+ <img src="https://github.com/Dispensary-of-Hope/athena-queries/blob/main/Athena%20ETL%20LucidChart/Customer_reports_ERD.png?raw=true" width=700">
+
  
 
 
