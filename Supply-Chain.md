@@ -65,7 +65,7 @@ See more details in <a href="https://lucid.app/lucidchart/invitations/accept/inv
 > [manufacturer_offers](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Supply%20Chain%20Pipeline/4_Create_Scott_s_Dashboard/1_create_offers.txt)
 > * Creates table from S3 bucket - **[s3://historical-data-powerbi/offers/](https://s3.console.aws.amazon.com/s3/buckets/historical-data-powerbi?region=us-east-1&prefix=offers/&showversions=false)** - that shows all manufacturer offers to date.
 >
->    * Data updated regularly in Excel file titled, _"All short dated offers running total"_. This file is converted to .csv and manually uploaded to S3 by the IT team.
+>    * Data updated regularly in Excel file titled, _"All short dated offers running total"_. This file is converted to .csv and manually uploaded to S3 by the IT team. The NDC, WAC, AWP, and date fields need to be formatted prior to upload.  
 >    
 > [scotts_db_1](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Supply%20Chain%20Pipeline/4_Create_Scott_s_Dashboard/2_create%20scotts_db_1.txt)
 >
