@@ -132,7 +132,9 @@ See more details in <a href="https://lucid.app/lucidchart/invitations/accept/inv
 and 
 [regular_donors](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Supply%20Chain%20Pipeline/2_Create_Donor_Report/1e_create_regular_donors.txt) 
 that shows unit totals for received and distributed drugs, WAC totals and per unit WAC for drugs, the name of the donor for any received drugs, the name of the site drugs were distributed to, information for the drug (priority, product name, product id, and lot id), and the date of receipt/distribution.  
+>
 >    * Data prior to 2019 is excluded due to missing NDC values prior to that time period.
+>
 >    * Each row is unique to the date and product/lot id for an order that was received or distributed on that date.
 
 ## Step Functions & Lambdas
