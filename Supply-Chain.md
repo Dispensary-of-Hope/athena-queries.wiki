@@ -148,6 +148,7 @@ that shows unit totals for received and distributed drugs, WAC totals and per un
 >    * Each row is unique to the date.
 >
 >    * Small and large DoH sticker products are excluded from the results.
+>
 
 ## Step Functions & Lambdas
 **Step function [refresh_donor_receipts_production](https://console.aws.amazon.com/states/home?region=us-east-1#/statemachines/view/arn:aws:states:us-east-1:276910288805:stateMachine:refresh_donor_receipts_production) runs in the order below:**
