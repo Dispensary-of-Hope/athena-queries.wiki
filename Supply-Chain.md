@@ -136,6 +136,18 @@ that shows unit totals for received and distributed drugs, WAC totals and per un
 >    * Data prior to 2019 is excluded due to missing NDC values prior to that time period.
 >
 >    * Each row is unique to the date and product/lot id for an order that was received or distributed on that date.
+>
+>    * Small and large DoH sticker products are excluded from the results.
+>
+> [view_drd_time_series](https://github.com/Dispensary-of-Hope/athena-queries/blob/main/Supply%20Chain%20Pipeline/8_Create_Receiving_Distributing_P1_Dashboard/view_drd_time_series.txt)
+>
+> * Creates a view from [view_ordering_tool]() and [date_table]() that shows total units received, distributed, and destroyed by day, with additional columns showing these totals for the priority 1 subset.
+>
+>    * Data prior to 2019 is excluded due to missing NDC values prior to that time period.
+>
+>    * Each row is unique to the date.
+>
+>    * Small and large DoH sticker products are excluded from the results.
 
 ## Step Functions & Lambdas
 **Step function [refresh_donor_receipts_production](https://console.aws.amazon.com/states/home?region=us-east-1#/statemachines/view/arn:aws:states:us-east-1:276910288805:stateMachine:refresh_donor_receipts_production) runs in the order below:**
