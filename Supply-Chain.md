@@ -141,7 +141,7 @@ that shows unit totals for received and distributed drugs, WAC totals and per un
 >
 > [view_drd_time_series](https://github.com/Dispensary-of-Hope/athena-queries/blob/main/Supply%20Chain%20Pipeline/8_Create_Receiving_Distributing_P1_Dashboard/view_drd_time_series.txt)
 >
-> * Creates a view from [view_ordering_tool]() and [date_table]() that shows total units received, distributed, and destroyed by day, with additional columns showing these totals for the priority 1 subset.
+> * Creates a view from [view_ordering_tool](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Supply%20Chain%20Pipeline/3_Create_Ordering_Tool/2_create_view_ordering_tool_8.16.21.txt) and [date_table](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Supply%20Chain%20Pipeline/2_Create_Donor_Report/1b_create_date_table.txt) that shows total units received, distributed, and destroyed by day, with additional columns showing these totals for the priority 1 subset.
 >
 >    * Data prior to 2019 is excluded due to missing NDC values prior to that time period.
 >
