@@ -7,8 +7,9 @@ This Wiki can be used to find documentation on each component of the new DoH IT 
 **Why are there discrepancies in Wholesale Acquisition Cost (WAC) values between the old and new systems?**
 > _We use Elsevier Gold Standard as our source of medication attributes, WAC being one of those.  WAC is a value that changes over time as the price of that particular medication changes.  In our prior system, we were unable to dynamically update WAC as it's value changed over time, therefore in shipping manifests out of the prior system, there could be a WAC value out of date.  The new system dynamically updates the data coming from the Elsevier Gold Standard database.  So, the shipping manifest prior to launching with the new system reflects the out of date data with the up to date data once we launched with the new system.  Therefore the reports in the new system reflect up to date WAC values out of the Elsevier Gold Standard database._
 
-** When the SQL for view_inventory_master is updated, which lambdas need to be updated?
+**When the SQL for view_inventory_master is updated, which lambdas need to be updated?**
 > daily-inventory-snapshot-production
+>
 > refresh_create_inventory_master_production
 
 ## Athena ETL Pipelines
