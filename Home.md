@@ -3,6 +3,8 @@
 This Wiki can be used to find documentation on each component of the new DoH IT system. Sections currently available include: Athena ETL Pipelines.
 
 ## FAQs
+**Do views in Athena automatically refresh?**
+> _Athena views refresh every time they are referenced. If the view is being referenced through a Quicksight refresh, then there is not a need to include the view in a refresh lambda. _
 
 **Why are there discrepancies in Wholesale Acquisition Cost (WAC) values between the old and new systems?**
 > _We use Elsevier Gold Standard as our source of medication attributes, WAC being one of those.  WAC is a value that changes over time as the price of that particular medication changes.  In our prior system, we were unable to dynamically update WAC as it's value changed over time, therefore in shipping manifests out of the prior system, there could be a WAC value out of date.  The new system dynamically updates the data coming from the Elsevier Gold Standard database.  So, the shipping manifest prior to launching with the new system reflects the out of date data with the up to date data once we launched with the new system.  Therefore the reports in the new system reflect up to date WAC values out of the Elsevier Gold Standard database._
