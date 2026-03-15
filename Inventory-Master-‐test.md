@@ -1,101 +1,121 @@
-# Pipeline: [Pipeline Name]
+# Pipeline: Inventory Master
 
-> **Schedule:** [e.g., Nightly at ~22:47 CT]  
-> **EventBridge Rule:** `[rule-name]`  
-> **Step Function:** [`step_function_name`](https://console.aws.amazon.com/states/home?region=us-east-1#/statemachines/view/arn:aws:states:us-east-1:276910288805:stateMachine:STEP_FUNCTION_NAME)  
-> **Blast Radius:** [X] downstream views → [Y] production dashboards  
+> **Schedule:** Nightly at ~22:47 CT  
+> **EventBridge Rule:** Part of nightly Athena chain  
+> **Step Function:** [`Refresh_Finale_Inventory_Production`](https://console.aws.amazon.com/states/home?region=us-east-1#/statemachines/view/arn:aws:states:us-east-1:276910288805:stateMachine:Refresh_Finale_Inventory_Production)  
+> **Blast Radius:** 55 downstream views → 20 production dashboards  
 
 ## What it does
 
-[1-3 sentences in plain English. What business problem does this solve? Who uses the output?]
+Rebuilds the central inventory view that almost every dashboard depends on. It takes the raw Finale inventory export, joins it with Elsevier drug data, IQVIA target list data, SageMaker ML results, and donor information to produce a single denormalized view of everything currently in stock.
+
+**This is the single most important pipeline in the system.** If it fails, most dashboards show stale inventory data.
 
 ## Pipeline flow
 
-<!-- Copy this mermaid block and edit the node names/descriptions to match your pipeline.
-     GitHub wiki renders this automatically — no images needed. -->
-
 ```mermaid
 flowchart LR
-    subgraph Sources["📦 Sources"]
-        S1["source_table_1<br/><i>What it provides</i>"]
-        S2["source_table_2<br/><i>What it provides</i>"]
+    subgraph Sources["📦 Source Tables"]
+        FI[finale_inventory<br/><i>Finale CSV export</i>]
+        EL[view_elsevier_drugclass_convert<br/><i>Drug names, pricing, class</i>]
+        IQ[iqvia_target_primary<br/><i>Priority P1–P4, primary status</i>]
+        DN[donor_id_finale + regular_donors<br/><i>Lot-to-donor mapping</i>]
+        XG[xgboost_pl_ndcs<br/><i>ML-predicted primary status</i>]
+        PK[ncpdp_unit + package units<br/><i>Unit of measure lookups</i>]
     end
 
     subgraph Steps["⚡ Step Function"]
-        L1["1️⃣ DROP<br/>lambda_drop_name"]
-        L2["2️⃣ CREATE<br/>lambda_create_name"]
+        S1["1️⃣ DROP<br/>refresh_drop_finale_<br/>inventory_table_production"]
+        S2["2️⃣ CREATE TABLE<br/>refresh_create_finale_<br/>inventory_production"]
+        S3["3️⃣ CREATE VIEW<br/>refresh_create_inventory_<br/>master_production"]
     end
 
     subgraph Output["✅ Output"]
-        O1[["🟢 output_table_or_view<br/>X columns | Y downstream views"]]
+        VIM[["🟢 view_inventory_master<br/>26 columns | 55 downstream views"]]
     end
 
-    S1 & S2 --> L2
-    L1 --> L2 --> O1
+    subgraph Dashboards["📊 20 Production Dashboards"]
+        D1[Pharmacy Services]
+        D2[DoH Dashboard]
+        D3[Supply Chain]
+        D4[AM Dashboard]
+        D5[Customer Reports]
+        D6[+ 15 more]
+    end
 
-    style O1 fill:#2E7D32,color:#fff,stroke:#1B5E20
-    style L1 fill:#E53935,color:#fff,stroke:#B71C1C
-    style L2 fill:#1E88E5,color:#fff,stroke:#1565C0
+    FI --> S2
+    S1 --> S2 --> S3
+    EL --> S3
+    IQ --> S3
+    DN --> S3
+    XG --> S3
+    PK --> S3
+    S3 --> VIM
+    VIM --> D1
+    VIM --> D2
+    VIM --> D3
+    VIM --> D4
+    VIM --> D5
+    VIM --> D6
+
+    style VIM fill:#2E7D32,color:#fff,stroke:#1B5E20
+    style S1 fill:#E53935,color:#fff,stroke:#B71C1C
+    style S2 fill:#1E88E5,color:#fff,stroke:#1565C0
+    style S3 fill:#1E88E5,color:#fff,stroke:#1565C0
 ```
-
-<!-- Tips for the diagram:
-     - flowchart LR = left to right, flowchart TD = top to bottom
-     - Use LR for simple pipelines (3-4 steps), TD for complex ones
-     - Red (#E53935) = DROP steps, Blue (#1E88E5) = CREATE steps, Green (#2E7D32) = outputs
-     - Add subgraph "📊 Dashboards" if you want to show downstream dashboard names
-     - For circular pipelines, add a return arrow and a callout note
--->
 
 ## Reads from
 
 | Source Table | What it provides | Refreshed by |
 |---|---|---|
-| `table_name` | [what fields/data it contributes] | [which pipeline or manual process] |
-| `table_name` | [description] | [pipeline name (time)] |
+| `finale_inventory` | Quantity on hand, lots, sublocation | This pipeline (step 2) — from Finale CSV export |
+| `view_elsevier_drugclass_convert` | Drug name, WAC/AWP pricing, drug class, therapeutic class | Elsevier GSDD pipeline (weekly SFTP + crawler) |
+| `iqvia_target_primary` | Priority (P1–P4), primary formulary status | Manual quarterly upload to `s3://iqviatables/` |
+| `donor_id_finale` | Lot-to-donor mapping (which donor provided each lot) | Donor Tables pipeline (~22:51) |
+| `regular_donors` | Donor name, type, planned/excess status | Donor Tables pipeline (~22:51) |
+| `xgboost_pl_ndcs` | ML-predicted primary status from SageMaker model | SageMaker (periodic, not nightly) |
 
 ## Execution sequence
 
 | # | Lambda | What it does |
 |---|---|---|
-| 1 | [`lambda_name`](https://console.aws.amazon.com/lambda/home?region=us-east-1#/functions/LAMBDA_NAME) | [plain English description] |
-| 2 | [`lambda_name`](link) | [description] |
+| 1 | [`refresh_drop_finale_inventory_table_production`](https://console.aws.amazon.com/lambda/home?region=us-east-1#/functions/refresh_drop_finale_inventory_table_production) | Drops `finale_inventory` and `view_inventory_master` from Athena |
+| 2 | [`refresh_create_finale_inventory_production`](https://console.aws.amazon.com/lambda/home?region=us-east-1#/functions/refresh_create_finale_inventory_production) | Recreates `finale_inventory` from Finale CSV at `s3://finale-reports-bucket-prod/Finale Inventory/` |
+| 3 | [`refresh_create_inventory_master_production`](https://console.aws.amazon.com/lambda/home?region=us-east-1#/functions/refresh_create_inventory_master_production) | Builds `view_inventory_master` by joining `finale_inventory` with all source tables |
 
 ## What it creates
 
 | Object | Type | Columns | Purpose |
 |---|---|---|---|
-| `object_name` | Table | [#] | [what it contains and why] |
-| `view_name` | View | [#] | [what it contains and why] |
-
-## Downstream impact
-
-**Dashboards:** [list production dashboards]
-
-**Key downstream views:**
-- `view_name` — [brief purpose]
-- `view_name` — [brief purpose]
+| `finale_inventory` | Table | 8 | Raw inventory snapshot: NDC11, lot, quantity on hand, available to promise, sublocation |
+| `view_inventory_master` | View | 26 | Enriched inventory: adds product name, pricing, drug class, priority, primary status, donor name, WAC |
 
 ## ⚠️ Things you should know
 
-<!-- Business logic, hardcoded values, join gotchas, common confusion -->
-
-- [Important gotcha]
-- [Non-obvious behavior]
-- [Field meanings that cause confusion]
+- Between step 1 (DROP) and step 3 (CREATE), `view_inventory_master` **does not exist**. Queries during this ~30-second window will fail with `TABLE_NOT_FOUND`.
+- The view joins 12+ source tables. If any upstream table has a schema change, the CREATE in step 3 will fail and the view stays dropped until the SQL is updated.
+- Priority values come from `iqvia_target_primary`, which is updated quarterly. New NDCs between quarterly updates won't have priority assigned.
+- The `xgboost_primary` column uses ML predictions from SageMaker — may be stale if the model hasn't run recently.
 
 ## If something goes wrong
 
-### [Symptom: what the user sees]
+### Dashboard shows yesterday's inventory
 
-1. Check CloudWatch → Lambda → `lambda_name` for errors
-2. Check source data freshness: `s3://bucket/prefix/`
-3. Check QuickSight SPICE refresh status
-4. [Pipeline-specific steps]
+1. Check CloudWatch → Lambda → `refresh_create_inventory_master_production` for errors or timeouts
+2. If Lambda succeeded, check whether the Finale export is fresh: `s3://finale-reports-bucket-prod/Finale Inventory/`
+3. If the file is stale, the issue is in the Finale export — not this pipeline
+4. Check QuickSight dataset — SPICE refreshes daily at 23:59 CT
+
+### Drug names or pricing are wrong but quantities look correct
+
+1. The issue is in `view_elsevier_drugclass_convert`, not this pipeline
+2. Check when Elsevier data was last refreshed (weekly SFTP)
+3. Some NDCs only exist in `iqvia_target_primary` with limited drug info
 
 ### ⚠️ Silent failure risk
 
-[Describe the scenario where everything reports success but data is stale]
+If an upstream table like `iqvia_target_primary` is stale but this Lambda succeeds, `view_inventory_master` rebuilds with old priority data. **No error is raised.** The weekly health report catches this by comparing rebuild timestamps.
 
 ---
 
-*Last verified: [date] | Owner: [name/team] | Health report domain: [domain]*
+*Last verified: March 2026 | Owner: IT/Analytics/Informatics | Health report domain: Inventory Analytics*
