@@ -1,115 +1,63 @@
-# Pipeline: Salesforce
+Tables in this pipeline reference Salesforce account, opportunity, contact, and user objects. 
 
-> **Schedule:** Nightly at ~22:30 CT  
-> **EventBridge Rule:** `Part of nightly Athena chain`  
-> **Step Function:** [`refresh_salesforce_data_production`](https://console.aws.amazon.com/states/home?region=us-east-1#/statemachines/view/arn:aws:states:us-east-1:276910288805:stateMachine:refresh_salesforce_data_production)  
-> **Blast Radius:** 49 downstream views → 17 production dashboards  
+Skyvia is used to pull in fields directly from Salesforce objects and store in S3 as .csv files. This data is then cleaned through a lambda function to correct parsing errors.
 
-## What it does
+## Athena ETL Overview
 
-Exports six Salesforce objects (accounts, opportunities, contacts, users, cases, medication requests) to Athena, then builds a curated `site_info` table with the fields dashboards actually need. This is the foundation for almost all site-level and health-system-level reporting.
+<p align="center">
+ <img src="https://github.com/Dispensary-of-Hope/athena-queries/blob/main/Athena%20ETL%20LucidChart/Salesforce.png?raw=true" width="600">
+<b> 
+<p align="center">
+See more details in <a href="https://lucid.app/lucidchart/invitations/accept/inv_e47d9283-3b02-45b9-92c4-8784133cad51">Lucidchart</a> 
+</b><br>
+</p>
 
-Skyvia pulls fields directly from Salesforce objects and stores them in S3 as CSV files. A cleanup Lambda corrects parsing errors before the tables are created.
-
-## Pipeline flow
-
-```mermaid
-flowchart LR
-    subgraph Sources["📦 Sources"]
-        S0["Salesforce Account export<br/><i>s3://salesforceobjectexport/Account_clea</i>"]
-        S1["Salesforce Opportunity export<br/><i>s3://salesforceobjectexport/Opportunity_</i>"]
-        S2["Salesforce Contact export<br/><i>s3://salesforceobjectexport/Contact_clea</i>"]
-        S3["Salesforce User export<br/><i>s3://salesforceobjectexport/User_clean/</i>"]
-    end
-    subgraph Steps["⚡ Step Function"]
-        L0["1️⃣ DROP: salesforce_tables"]
-        L1["2️⃣ salesforce-object-python-cleanup"]
-        L2["3️⃣ CREATE: salesforce_tables"]
-    end
-    subgraph Output["✅ Output"]
-        O0[["sf_med_requests<br/>9 cols | 0 downstream"]]
-    end
-    subgraph Dashboards["📊 Dashboards"]
-        D0["AM Dashboard"]
-        D1["Customer Reports"]
-        D2["DoH Dashboard"]
-        D3["Donor Report"]
-        D4["IQVIA Target List Dashboard"]
-        D5["Insulin Tracker"]
-        D99["+ 2 more"]
-    end
-    S0 & S1 & S2 & S3 --> L1
-    L0 --> L1
-    L1 --> L2
-    L2 --> O0
-    O0 --> D0
-    O0 --> D1
-    O0 --> D2
-    O0 --> D3
-    O0 --> D4
-    O0 --> D5
-    O0 --> D99
-    style L0 fill:#E53935,color:#fff,stroke:#B71C1C
-    style L1 fill:#1E88E5,color:#fff,stroke:#1565C0
-    style L2 fill:#1E88E5,color:#fff,stroke:#1565C0
-    style O0 fill:#2E7D32,color:#fff,stroke:#1B5E20
-```
-
-## Reads from
-
-| Source | What it provides | Refreshed by |
-|---|---|---|
-| `Salesforce Account export` | s3://salesforceobjectexport/Account_clean/ | Skyvia nightly sync |
-| `Salesforce Opportunity export` | s3://salesforceobjectexport/Opportunity_clean/ | Skyvia nightly sync |
-| `Salesforce Contact export` | s3://salesforceobjectexport/Contact_clean/ | Skyvia nightly sync |
-| `Salesforce User export` | s3://salesforceobjectexport/User_clean/ | Skyvia nightly sync |
-
-## Execution sequence
-
-| # | Lambda | What it does |
-|---|---|---|
-| 1 | [`refresh_drop_salesforce_tables_production`](https://console.aws.amazon.com/lambda/home?region=us-east-1#/functions/refresh_drop_salesforce_tables_production) | Drops all 7 Salesforce tables |
-| 2 | [`salesforce-object-python-cleanup`](https://console.aws.amazon.com/lambda/home?region=us-east-1#/functions/salesforce-object-python-cleanup) | Cleans CSV parsing errors in Salesforce export files (commas inside text fields, etc.) |
-| 3 | [`refresh_create_salesforce_tables_production`](https://console.aws.amazon.com/lambda/home?region=us-east-1#/functions/refresh_create_salesforce_tables_production) | Recreates all 7 tables from cleaned CSV files |
-
-## What it creates
-
-| Object | Type | Columns | Purpose |
-|---|---|---|---|
-| `sf_account` | Table | 98 | All Salesforce accounts: sites, health systems, donors, manufacturers (98 cols, 34 downstream views) |
-| `site_info` | Table | 32 | Curated subset of sf_account with only site-relevant fields (32 cols, 17 downstream views) |
-| `sf_opportunity` | Table | 103 | Contracts, renewals, subscription fees. Join to sf_account on accountid = id. |
-| `sf_user` | Table | 59 | Salesforce users (account managers). Join to sf_account via ownerid. |
-| `sf_contact` | Table | 78 | Site contacts: pharmacists, license info, NPI, DEA. |
-| `sf_cases` | Table | 44 | Compliance cases and order errors. Currently orphaned. |
-| `sf_med_requests` | Table | 9 | Medication requests from sites. Currently orphaned. |
-
-## Downstream impact
-
-**Dashboards (17):** AM Dashboard, Customer Reports, DoH Dashboard, Donor Report, IQVIA Target List Dashboard, Insulin Tracker, Irregular Orders, NE Exec Dashboard, NE Exec Single Site Totals, NE_Customer_Reports, Pam's Dashboard, Pharmacy Services Dashboard, Planned Usage Tracking, Product Data, Quarterly Number Review, Supply Chain Dashboard, eHope Reports
-
-## ⚠️ Things you should know
-
-- The ID field in sf_account is shared across sites, health systems, donors, and manufacturers. Filter on `account_record_type_text__c` to distinguish them.
-- Active sites: `account_record_type_text__c = 'Active Access Site'` AND `type = 'Active'`
-- `health_system__c` is a self-referencing FK — it points to another row's ID in the same table. Getting the health system name requires a self-join.
-- Fields ending in `__c` are custom Salesforce fields created by DoH.
-- The `amount` field in sf_opportunity has multiple active/retired records per account — filter by stage before aggregating.
-- sf_cases and sf_med_requests are rebuilt nightly but not consumed by any dashboard. Retirement candidates.
-
-## If something goes wrong
-
-### Site names, account managers, or health system info looks wrong
-
-1. Check CloudWatch → `salesforce-object-python-cleanup` for parsing errors
-2. Check raw export: `s3://salesforceobjectexport/Account_clean/`
-3. Common issue: commas inside address fields break CSV parsing. Cleanup Lambda handles most cases.
-4. If site_info is wrong but sf_account looks correct, the issue is in the site_info CREATE query.
-
-### ⚠️ Silent failure risk
-
-If Skyvia sync fails silently, the S3 files are stale but the Lambda still succeeds using old data.
-
----
-
-*Last verified: March 2026 | Owner: IT/Analytics/Informatics | Health report domain: Salesforce*
+## Tables in Athena
+> [sf_account](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Salesforce%20Pipeline/3_Create%20Tables/1_creating%20sf_account%20table%20using%20OpenCSVSerde.txt)
+> * Creates table from the Salesforce account export located in the S3 Bucket - **[s3://salesforceobjectexport/Account_clean/](https://s3.console.aws.amazon.com/s3/buckets/salesforceobjectexport?region=us-east-1&prefix=Account_clean/&showversions=false)**
+>
+>     * The ID field in this table is assigned to health systems, manufacturers, distributors, and individual accounts. 
+>
+>     * Field names ending in "__c" represent custom fields in Salesforce
+>
+> [sf_opportunity](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Salesforce%20Pipeline/3_Create%20Tables/2_creating%20sf_opportunity%20table%20using%20OpenCSVSerde.txt)
+> * Creates table from the Salesforce opportunity export located in the S3 Bucket - **[s3://salesforceobjectexport/Opportunity_clean/](https://s3.console.aws.amazon.com/s3/buckets/salesforceobjectexport?region=us-east-1&prefix=Opportunity_clean/&showversions=false)**
+>
+>     * The amount field represents the subscription fee. However, there are multiple active and retired opportunities per account. Field values need to be filtered appropriately to show the correct amount. 
+>
+>     * Accountid can be joined to ID in the [sf_account](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Salesforce%20Pipeline/3_Create%20Tables/1_creating%20sf_account%20table%20using%20OpenCSVSerde.txt) table to show opportunities for each account.
+>
+> [sf_contact](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Salesforce%20Pipeline/3_Create%20Tables/3_creating%20sf_contact%20table%20using%20OpenCSVSerde.txt)
+>
+> * Creates table from the Salesforce contact export located in the S3 Bucket - **[s3://salesforceobjectexport/Contact_clean/](https://s3.console.aws.amazon.com/s3/buckets/salesforceobjectexport?region=us-east-1&prefix=Contact_clean/&showversions=false)**
+>
+>     * Accountid can be joined to ID in the [sf_account](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Salesforce%20Pipeline/3_Create%20Tables/1_creating%20sf_account%20table%20using%20OpenCSVSerde.txt) table to show site contact information. 
+>
+> [sf_user](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Salesforce%20Pipeline/3_Create%20Tables/4_creating%20sf_user%20using%20OpenCSVSerde.txt)
+>
+> * Creates table from the Salesforce user export located in the S3 Bucket - **[s3://salesforceobjectexport/User_clean/](https://s3.console.aws.amazon.com/s3/buckets/salesforceobjectexport?region=us-east-1&prefix=User_clean/&showversions=false)**
+>
+>     * ID can be joined to ownerid in the [sf_account](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Salesforce%20Pipeline/3_Create%20Tables/1_creating%20sf_account%20table%20using%20OpenCSVSerde.txt) table to show account owner information. 
+>
+> [site_info](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Salesforce%20Pipeline/3_Create%20Tables/5_create_site_info.txt)
+>
+> * Creates table referencing [sf_account](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Salesforce%20Pipeline/3_Create%20Tables/1_creating%20sf_account%20table%20using%20OpenCSVSerde.txt),  [sf_user](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Salesforce%20Pipeline/3_Create%20Tables/4_creating%20sf_user%20using%20OpenCSVSerde.txt),  and [sf_opportunity](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Salesforce%20Pipeline/3_Create%20Tables/2_creating%20sf_opportunity%20table%20using%20OpenCSVSerde.txt) showing information for all active accounts and related health systems.
+>
+>     * Health_system__c in the sf_account table needs to be recursively joined to the ID field in the same table.
+>
+>     * Active sites are filtered on account_record_type_text__c as 'Active Access Site' and type as 'Active' in the [sf_account](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Salesforce%20Pipeline/3_Create%20Tables/1_creating%20sf_account%20table%20using%20OpenCSVSerde.txt) table.
+>
+## Step Functions & Lambdas
+**Step function [refresh_salesforce_data_production](https://console.aws.amazon.com/states/home?region=us-east-1#/executions/details/arn:aws:states:us-east-1:276910288805:execution:refresh_salesforce_data_production:bcafbc49-146c-24ac-cf53-3d85389d6094_acf7a102-4797-bd83-c14c-9158d962e2fe) runs in the order below:**
+> 1. [refresh_drop_salesforce_tables_production](https://github.com/Dispensary-of-Hope/aws-lambdas/blob/419c83fe4f4bb1d4ac1c4d9ed82c840ffa739911/etl-lambdas/refresh_drop_salesforce_tables.py)
+>
+>     * Drops all tables listed above
+>
+> 2. [salesforce-object-python-cleanup](https://github.com/Dispensary-of-Hope/aws-lambdas/blob/c55f04dc4513e536b42d90a854e1ae2ea77b47f6/python-lambdas/salesforce-object-python-cleanup.py)
+>
+>     * Cleans up the Salesforce .csv files to correct parsing errors
+>
+> 3. [refresh_create_salesforce_tables_production](https://github.com/Dispensary-of-Hope/aws-lambdas/blob/c55f04dc4513e536b42d90a854e1ae2ea77b47f6/etl-lambdas/refresh_create_salesforce_tables.py)
+>
+>     * Creates all tables listed above
+>

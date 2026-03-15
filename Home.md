@@ -1,219 +1,77 @@
-# Dispensary of Hope — Data & Analytics System
+### Welcome to the DoH IT System Wiki!
 
-## Quick links
+This Wiki can be used to find documentation on each component of the new DoH IT system. Sections currently available include: Athena ETL Pipelines.
 
-| Resource | Location |
-|---|---|
-| 📊 Athena Health Report (live inventory) | [Google Sheet — Health Report](GOOGLE_SHEET_LINK_HERE) |
-| 🗺️ System Overview | [Lucidchart — Full Architecture](LUCIDCHART_LINK_HERE) |
-| 📋 Pipeline Page Template | [Template](https://github.com/Dispensary-of-Hope/athena-queries/wiki/Pipeline-Template) |
+## FAQs
+**Do views in Athena automatically refresh?**
+> _Athena views refresh every time they are referenced. If the view is being referenced through a Quicksight refresh, then there is not a need to include the view in a refresh lambda._
 
----
+**Why are there discrepancies in Wholesale Acquisition Cost (WAC) values between the old and new systems?**
+> _We use Elsevier Gold Standard as our source of medication attributes, WAC being one of those.  WAC is a value that changes over time as the price of that particular medication changes.  In our prior system, we were unable to dynamically update WAC as it's value changed over time, therefore in shipping manifests out of the prior system, there could be a WAC value out of date.  The new system dynamically updates the data coming from the Elsevier Gold Standard database.  So, the shipping manifest prior to launching with the new system reflects the out of date data with the up to date data once we launched with the new system.  Therefore the reports in the new system reflect up to date WAC values out of the Elsevier Gold Standard database._
 
-## How data flows
+**When the SQL for view_inventory_master is updated, which lambdas need to be updated?**
+> daily-inventory-snapshot-production
+>
+> refresh_create_inventory_master_production
 
-```mermaid
-flowchart LR
-    subgraph Sources["📦 Source Systems"]
-        SF["Salesforce<br/><i>Sites, accounts, donors</i>"]
-        FN["Finale Inventory<br/><i>Stock, orders, lots</i>"]
-        EL["Elsevier GSDD<br/><i>Drug data, pricing</i>"]
-        IQ["IQVIA<br/><i>Market data, target list</i>"]
-        PH["Population Health<br/><i>Census, CDC, CMS</i>"]
-        INT["Internal<br/><i>Finance, marketing</i>"]
-    end
+## Athena ETL Pipelines
 
-    subgraph AWS["☁️ AWS Processing"]
-        S3["S3 Buckets"]
-        LM["17 Lambda Functions<br/><i>Nightly 20:05–00:00 CT</i>"]
-        ATH["Amazon Athena<br/><i>372 objects</i>"]
-        QS["QuickSight SPICE<br/><i>215 datasets</i>"]
-    end
+The ETL Pipelines listed below include SQL queries, lambdas, and step functions that are used to create tables and views in AWS Athena. 
 
-    subgraph Dashboards["📊 23 Production Dashboards"]
-        NE["NE / Exec<br/><i>3 dashboards</i>"]
-        AM["Acct Mgmt<br/><i>3 dashboards</i>"]
-        SC["Supply Chain<br/><i>3 dashboards</i>"]
-        PS["Pharm Services<br/><i>4 dashboards</i>"]
-        OP["Operations<br/><i>3 dashboards</i>"]
-        EX["Exec / Finance<br/><i>3 dashboards</i>"]
-    end
+> 1. [Sales Orders 2015 to Present](https://github.com/Dispensary-of-Hope/athena-queries/wiki/Sales-Orders-2015-to-Present)
+>
+>    * This pipeline shows **only distribution/sales orders** on or after 1/1/2015 and do not include receiving/purchase data. Fields listed in these tables after 'insulin' are historical reference values and **are not included** in the new data. These fields will eventually be removed once no longer needed for reference.
+> 
+> 2. [All Orders 2017 to Present](https://github.com/Dispensary-of-Hope/athena-queries/wiki/All-Orders-2017-to-Present)
+>
+>    * This pipeline shows **both distribution/sales and receiving/purchase orders** on or after 1/1/2017. Fields listed in these tables after 'insulin' are historical reference values and **are not included** in the new data. These fields will eventually be removed once no longer needed for reference.
+>
+> 3. [BundleB2B Orders and Products](https://github.com/Dispensary-of-Hope/athena-queries/wiki/BundleB2B-Orders-and-Products)
+>
+>    * This pipeline shows orders and products from BigCommerce. Workflows to pull this data were set up by WWT when building the initial system. As of 9/2/21, these tables are not being used in the internal or external reports.
+>
+> 4. [Finale Inventory](https://github.com/Dispensary-of-Hope/athena-queries/wiki/Finale-Inventory)
+>
+>    * This pipeline references data from Finale Inventory. 
+>
+> 5. [IQVIA Target List Primary](https://github.com/Dispensary-of-Hope/athena-queries/wiki/IQVIA-Target-List-Primary)
+>
+>    * This pipeline combines product information of NDCs not found in Elsevier with IQVIA data mapped to the target list and charitable formulary. This pipeline is updated manually every quarter.
+>
+> 6. [Elsevier GSD](https://github.com/Dispensary-of-Hope/athena-queries/wiki/Elsevier-GSD)
+>
+>     * This pipeline references [Elsevier Gold Standard](https://github.com/Dispensary-of-Hope/doh-documentation/blob/c2762742574326ed641cac29fdb657b27ceb4d61/Elsevier/ServiceAPI-Docs/GSDD5_Overview.pdf) - a drug information database used primarily for product, package, pricing, and drug class information. It is the central source of drug information used in BigCommerce, AWS, and Finale Inventory. 
+>
+> 7. [Quarterly Numbers](https://github.com/Dispensary-of-Hope/athena-queries/wiki/Quarterly-Numbers)
+>
+>    * This pipeline references both historical and new quarterly number data.
+>
+> 8. [Salesforce](https://github.com/Dispensary-of-Hope/athena-queries/wiki/Salesforce) 
+>
+>    * This pipeline references Salesforce account, opportunity, contact, and user objects.
+>
+> 9. [Customer Reports](https://github.com/Dispensary-of-Hope/athena-queries/wiki/Customer-Reports)
+>
+>    * This pipeline is used in generating the customer reports.
+>
+> 10. [Supply Chain](https://github.com/Dispensary-of-Hope/athena-queries/wiki/Supply-Chain)
+>
+>     * This pipeline is primarily referenced in the supply chain reports which show donor activity and ordering trends.
+>
+> 
+> 11. [NE and AM Reports](https://github.com/Dispensary-of-Hope/athena-queries/wiki/NE-and-AM-Reports)
+>
+>     * The tables and views in this pipeline show site and health system utilization. These are primarily referenced in the account management and network expansion reports.
+> 
+> 12. [Distribution](https://github.com/Dispensary-of-Hope/athena-queries/wiki/Distribution)
+>
+>     * This pipeline shows data relevant to overall distribution of products.
+>
+> 13. [IT and Analytics](https://github.com/Dispensary-of-Hope/athena-queries/wiki/IT-and-Analytics)
+>
+>     * This pipeline is used to generate reports for monitoring and tracking data in the new IT system.
+>
 
-    SF & FN & EL & IQ & PH & INT --> S3
-    S3 --> LM --> ATH --> QS
-    QS --> NE & AM & SC & PS & OP & EX
 
-    style S3 fill:#F57F17,color:#fff,stroke:#E65100
-    style LM fill:#1E88E5,color:#fff,stroke:#1565C0
-    style ATH fill:#7B1FA2,color:#fff,stroke:#4A148C
-    style QS fill:#7B1FA2,color:#fff,stroke:#4A148C
-```
 
-**Key concept:** Athena tables are **destroyed and rebuilt** every night, not updated. If a Lambda fails, the table may not exist until the next successful run.
 
----
-
-## Nightly pipeline sequence
-
-Lambdas run in this order. Later pipelines depend on earlier ones completing first.
-
-```mermaid
-flowchart TD
-    subgraph Evening["🌙 Evening (20:05–22:05)"]
-        QN["20:05 — Quarterly Numbers<br/><i>5 objects → 9 views</i>"]
-        IR["20:05 — Insulin Reconciliation<br/><i>3 objects → 1 dashboard</i>"]
-        DV["22:05 — NE & AM Dashboard Views<br/><i>8 objects → 4 dashboards</i>"]
-    end
-
-    subgraph Night["🌃 Night (22:30–22:53)"]
-        SFC["22:30 — Salesforce<br/><i>7 objects → 49 views</i>"]
-        FO["22:35 — Finale Orders<br/><i>3 objects → 17 views</i>"]
-        SO["22:40 — Sales Orders<br/><i>2 objects → 21 views</i>"]
-        IM["22:47 — Inventory Master<br/><i>2 objects → 55 views</i>"]
-        DT["22:51 — Donor Tables<br/><i>11 objects → 31 views</i>"]
-        OT["22:52 — Distribution + Ordering Tool<br/><i>4 objects</i>"]
-        SC["22:53 — Supply Chain Summary<br/><i>6 objects</i>"]
-        PM["22:53 — PAM's Dashboard<br/><i>1 object</i>"]
-    end
-
-    subgraph Morning["🌅 Next Day"]
-        TH["07:00 — Targeted Historical Orders"]
-        RI["12:00 — Running Inventory<br/><i>3 objects → 19 views</i>"]
-        SP["~00:00 — QuickSight SPICE Refresh<br/><i>215 datasets</i>"]
-    end
-
-    QN & IR --> DV
-    DV --> SFC --> FO --> SO --> IM --> DT --> OT --> SC & PM
-    PM --> SP
-    SC --> TH
-    TH --> RI
-
-    style IM fill:#C62828,color:#fff,stroke:#B71C1C
-    style SFC fill:#E65100,color:#fff,stroke:#BF360C
-    style DT fill:#E65100,color:#fff,stroke:#BF360C
-    style SP fill:#7B1FA2,color:#fff,stroke:#4A148C
-```
-
-> 🔴 **Red = highest blast radius.** Inventory Master (55 downstream views) and Salesforce (49 views) are the two most critical pipelines. If either fails, most dashboards go stale.
-
----
-
-## Pipeline index
-
-### Nightly Athena refresh chain
-
-| Time | Pipeline | Objects | Impact |
-|---|---|---|---|
-| 20:05 | [Quarterly Numbers](Quarterly-Numbers) | 5 | 9 views, 7 dashboards |
-| 20:05 | [Quarterly Insulin Reconciliation](Pipeline-Quarterly-Insulin-Reconciliation) | 3 | 1 dashboard |
-| 22:05 | [NE & AM Reports](NE-and-AM-Reports) | 8 | 4 dashboards |
-| 22:30 | [Salesforce](Salesforce) | 7 | 49 views, 17 dashboards |
-| 22:35 | [All Orders 2017+](All-Orders-2017-to-Present) | 3 | 17 views |
-| 22:40 | [Sales Orders 2015+](Sales-Orders-2015-to-Present) | 2 | 21 views |
-| 22:47 | [Inventory Master](Pipeline-Inventory-Master) | 2 | 55 views, 20 dashboards |
-| 22:51 | [Supply Chain / Donor Tables](Supply-Chain) | 11 | 31 views |
-| 22:52 | [Distribution](Distribution) | 2 | 5 views |
-| 22:53 | [Supply Chain Summary](Pipeline-Supply-Chain-Summary) | 6 | 6 views |
-| 22:53 | [PAM's Dashboard](Pipeline-Pams-Dashboard) | 1 | 2 dashboards |
-| 07:00 | [Targeted Historical Orders](Pipeline-Targeted-Orders) | 1 | 1 dashboard |
-| 12:00 | [Running Inventory](Pipeline-Running-Inventory) | 3 | 19 views |
-
-### Scheduled pipelines (non-Athena)
-
-| Schedule | Pipeline | What it does |
-|---|---|---|
-| Mon–Fri 1 AM | [Allocation DynamoDB](Pipeline-Allocation-DynamoDB) | Updates eHope ordering limits from inventory |
-| Mon–Fri 6 AM | [DSCSA Tracelink](Pipeline-DSCSA) | Imports EPCIS serialization files |
-| Daily | [Marketing](Pipeline-Marketing) | GA4, LinkedIn, Formstack data |
-| Periodic | [Elsevier GSDD](Elsevier-GSD) | Drug reference data (40+ tables) |
-| Periodic | [Site Stratification](Pipeline-Site-Stratification) | Weighted utilization scores |
-
-### Manual / periodic
-
-| Pipeline | Frequency | Who |
-|---|---|---|
-| [IQVIA Target List](IQVIA-Target-List-Primary) | Quarterly | Clinical Informatics |
-| [Charitable Formulary](Pipeline-Charitable-Formulary) | As needed | Pharmacy Services |
-| [Optum / Population Health](Pipeline-Optum-Tool) | Annual | Clinical Informatics |
-| [Financial Data](Pipeline-Financial-Data) | Monthly | Finance |
-
-### View-only (no Step Function)
-
-[Customer Reports](Customer-Reports) · [Pharmacy Reports](Pipeline-Pharmacy-Reports) · [Hope Goals](Pipeline-Hope-Goals) · [IT & Analytics](IT-and-Analytics) · [BundleB2B](BundleB2B-Orders-and-Products) *(legacy)*
-
----
-
-## Dashboard lookup
-
-**Dashboard looks wrong? Find it here → check the pipelines in order.**
-
-| Dashboard | Check these pipelines (in order) |
-|---|---|
-| Prod - AM Dashboard | Salesforce → Inventory Master → Donor Tables |
-| Prod - Charitable Formulary | Inventory Master → Donor Tables → All Orders 2017+ |
-| Prod - Customer Reports | Salesforce → Sales Orders → Inventory Master → Donor Tables |
-| Prod - Destruction of Drugs | Inventory Master → All Orders 2017+ → Donor Tables |
-| Prod - Distribution by Drug Class | Inventory Master |
-| Prod - DoH Dashboard | Salesforce → All Orders 2017+ → Inventory Master → Donor Tables |
-| Prod - Donor Report | Salesforce → Inventory Master → Donor Tables → Quarterly Numbers |
-| Prod - eHope Reports | Salesforce → Inventory Master → Donor Tables → Quarterly Numbers |
-| Prod - Insulin Tracker | Salesforce → Inventory Master → Donor Tables |
-| Prod - IQVIA Target List | Salesforce |
-| Prod - Irregular Orders | Salesforce → Sales Orders → Inventory Master → Donor Tables |
-| Prod - IT & Analytics | Inventory Master |
-| Prod - NE Exec Dashboard | Salesforce → All Orders 2017+ → Sales Orders → Inventory Master |
-| Prod - NE_Customer_Reports | Salesforce → All Orders 2017+ → Sales Orders → Inventory Master |
-| Prod - Ordering Tool | Inventory Master → Donor Tables |
-| Prod - Pam's Dashboard | Salesforce → Inventory Master → Donor Tables → PAM's Dashboard |
-| Prod - Pharmacy Services | Salesforce → All Orders 2017+ → Inventory Master → Donor Tables |
-| Prod - Planned Usage Tracking | Salesforce → Donor Tables |
-| Prod - Product Data | Salesforce → All Orders 2017+ → Inventory Master → Running Inventory |
-| Prod - Quarterly Number Review | Salesforce → All Orders 2017+ → Sales Orders → Inventory Master |
-| Prod - Supply Chain | Salesforce → All Orders 2017+ → Inventory Master → Running Inventory |
-
----
-
-## Naming conventions
-
-| Pattern | Meaning | Example |
-|---|---|---|
-| `view_` prefix | Derived Athena view (SQL, no stored data) | `view_inventory_master` |
-| `sf_` prefix | Salesforce object export | `sf_account` |
-| `refresh_drop_*` | Lambda that drops tables before rebuild | `refresh_drop_salesforce_tables_production` |
-| `refresh_create_*` | Lambda that creates/recreates tables | `refresh_create_inventory_master_production` |
-| `__c` suffix on columns | Custom Salesforce field | `ehope_type__c` |
-| S3: `lambdarefreshresults/` | Lambda-generated output | `orders_with_companyid` |
-| S3: `elsevier-exports/` | Elsevier GSDD via SFTP/crawler | `product`, `package` |
-| S3: `iqviatables/` | IQVIA data (quarterly + automated) | `iqvia_target_primary` |
-| S3: `historical-data-powerbi/` | Legacy CSV imports (pre-2021) | `historical_doses_wac_shipped` |
-
----
-
-## General troubleshooting
-
-| Step | Check | How |
-|---|---|---|
-| 1 | SPICE refresh | QuickSight → Datasets → last ingestion status |
-| 2 | Lambda execution | CloudWatch → Lambda → errors/timeouts |
-| 3 | Source data freshness | S3 console → file timestamps |
-| 4 | Upstream pipelines | Dashboard lookup above → check each in order |
-
-> ⚠️ **Most dangerous failure:** A Lambda succeeds but reads stale source data. Everything reports "success" but numbers are from yesterday. The [weekly health report](GOOGLE_SHEET_LINK_HERE) catches this by comparing rebuild timestamps.
-
----
-
-## System health (March 2026)
-
-| Metric | Count |
-|---|---|
-| Total Athena objects | 372 (162 tables + 210 views) |
-| 🟢 Healthy | 139 |
-| 🟡 Infrastructure | 72 |
-| 🔴 Stale (SPICE failing) | 3 |
-| ⚫ Orphan (unused) | 158 |
-| QuickSight production analyses | 23 |
-| QuickSight datasets (SPICE) | 196 |
-
----
-
-*Last updated: March 2026 | Maintained by: IT/Analytics/Clinical Informatics*

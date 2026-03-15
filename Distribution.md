@@ -1,90 +1,34 @@
-# Pipeline: Distribution
+The tables and views in this pipeline show data relevant to overall distribution of products.
 
-> **Schedule:** Nightly (part of chain)  
-> **EventBridge Rule:** `Part of nightly Athena chain`  
-> **Step Function:** [`refresh_distribution_production`](https://console.aws.amazon.com/states/home?region=us-east-1#/statemachines/view/arn:aws:states:us-east-1:276910288805:stateMachine:refresh_distribution_production)  
-> **Blast Radius:** 1 downstream views → 3 production dashboards  
+## Athena ETL Overview
 
-## What it does
+<p align="center">
+ <img src="https://github.com/Dispensary-of-Hope/athena-queries/blob/main/Athena%20ETL%20LucidChart/Distribution.png?raw=true" width="600">
+<b> 
+<p align="center">
+See more details in <a href="https://lucid.app/lucidchart/invitations/accept/inv_e47d9283-3b02-45b9-92c4-8784133cad51">Lucidchart</a> 
+</b><br>
+</p>
 
-Creates tables and views showing overall product distribution metrics: year-over-year comparisons, irregular orders, drug destruction tracking, and hazardous drug monitoring.
+## Tables & Views in Athena
+> [YoY_units](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Distribution%20Pipeline/2_Create_Table/2_create_YoY_units.txt)
+> * Creates table that shows a year-over-year comparison of package units distributed vs. received. 
+>
+>     * Values from this table are used in calculating year-over-year % growth. 
+>
+> [view_irregular_orders](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Distribution%20Pipeline/3_Create_or_Replace_Views/3_create_view_irregular_orders.txt)
+> * Creates table that shows orders for products with low on hand % of par levels.
+>
+>     * On hand % of par level represent the total on hand amount compared to the past 6 months of distribution.
+>
+> [view_destruction](https://github.com/Dispensary-of-Hope/athena-queries/blob/7e981df4965ded2b6bb8ac617307a6dda97b030a/Distribution%20Pipeline/3_Create_or_Replace_Views/4_create_view_destruction.txt)
+> * Creates table that compares products distributed to products destroyed.
+>
+> [view_hazardous_drugs](https://github.com/Dispensary-of-Hope/athena-queries/blob/7e981df4965ded2b6bb8ac617307a6dda97b030a/Distribution%20Pipeline/3_Create_or_Replace_Views/5_create_view_hazardous_drugs.txt)
+> * Creates table that compares distribution, receiving, destruction, and in stock amounts to hazardous NDCs in Elsevier.
+>
+>     * A product is considered hazardous if the p_code, u_code, f_code, or k_code is populated.
 
-## Pipeline flow
-
-```mermaid
-flowchart LR
-    subgraph Sources["📦 Sources"]
-        S0["orders_with_companyid<br/><i>Distribution history</i>"]
-        S1["view_inventory_master<br/><i>Current inventory + par levels</i>"]
-        S2["product_ingredient_hazardous_waste_code<br/><i>Hazardous drug codes</i>"]
-    end
-    subgraph Steps["⚡ Step Function"]
-        L0["1️⃣ refresh_distribution"]
-    end
-    subgraph Output["✅ Output"]
-        O0[["view_irregular_orders<br/>11 cols | 1 downstream"]]
-        O1[["view_destruction<br/>8 cols | 0 downstream"]]
-        O2[["view_hazardous_drugs<br/>11 cols | 0 downstream"]]
-    end
-    subgraph Dashboards["📊 Dashboards"]
-        D0["Destruction of Drugs"]
-        D1["DoH Dashboard"]
-        D2["Irregular Orders"]
-    end
-    S0 & S1 & S2 --> L0
-    L0 --> O0 & O1 & O2
-    O2 --> D0
-    O2 --> D1
-    O2 --> D2
-    style L0 fill:#1E88E5,color:#fff,stroke:#1565C0
-    style O0 fill:#2E7D32,color:#fff,stroke:#1B5E20
-    style O1 fill:#2E7D32,color:#fff,stroke:#1B5E20
-    style O2 fill:#2E7D32,color:#fff,stroke:#1B5E20
-```
-
-## Reads from
-
-| Source | What it provides | Refreshed by |
-|---|---|---|
-| `orders_with_companyid` | Distribution history | Sales Orders pipeline (~22:40) |
-| `view_inventory_master` | Current inventory + par levels | Inventory Master pipeline (~22:47) |
-| `product_ingredient_hazardous_waste_code` | Hazardous drug codes | Elsevier GSDD pipeline |
-
-## Execution sequence
-
-| # | Lambda | What it does |
-|---|---|---|
-| 1 | [`refresh_distribution_production`](https://console.aws.amazon.com/lambda/home?region=us-east-1#/functions/refresh_distribution_production) | Drops and recreates all tables and views |
-
-## What it creates
-
-| Object | Type | Columns | Purpose |
-|---|---|---|---|
-| `yoy_units` | Table | 6 | Year-over-year package units distributed vs received |
-| `view_irregular_orders` | View | 11 | Orders for products with low on-hand % of par levels |
-| `view_destruction` | View | 8 | Products distributed vs destroyed comparison |
-| `view_hazardous_drugs` | View | 11 | Distribution/receiving/destruction/stock for hazardous NDCs |
-
-## Downstream impact
-
-**Dashboards (3):** Destruction of Drugs, DoH Dashboard, Irregular Orders
-
-## ⚠️ Things you should know
-
-- A product is hazardous if p_code, u_code, f_code, or k_code is populated in the Elsevier table.
-- On-hand % of par level = current stock compared to past 6 months of distribution.
-
-## If something goes wrong
-
-### Distribution numbers look wrong
-
-1. Check CloudWatch → `refresh_distribution_production`
-2. Check upstream: Sales Orders (~22:40) and Inventory Master (~22:47)
-
-### ⚠️ Silent failure risk
-
-Depends on multiple upstream pipelines completing first.
-
----
-
-*Last verified: March 2026 | Owner: IT/Analytics/Informatics | Health report domain: Distribution*
+## Lambdas
+> [refresh_distribution_production](https://console.aws.amazon.com/lambda/home?region=us-east-1#/functions/refresh_distribution_production?tab=code)
+> * Drops and Creates tables and views listed above

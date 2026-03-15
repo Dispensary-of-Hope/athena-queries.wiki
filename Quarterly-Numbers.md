@@ -1,113 +1,56 @@
-# Pipeline: Quarterly Numbers
+The tables and views in this pipeline show both historical and new quarterly number data. 
 
-> **Schedule:** Nightly at ~20:05 CT  
-> **EventBridge Rule:** `Part of nightly Athena chain`  
-> **Step Function:** [`Quarterly_Numbers_Production_Data_Refresh`](https://console.aws.amazon.com/states/home?region=us-east-1#/statemachines/view/arn:aws:states:us-east-1:276910288805:stateMachine:Quarterly_Numbers_Production_Data_Refresh)  
-> **Blast Radius:** 9 downstream views → 7 production dashboards  
+The quarterly numbers consist of 3 metrics that are reported by sites - total unique patients, total 30-day fills, and total patient encounters per quarter. Sites are required to submit these metrics by the 10th day following the quarter being reported (Ex: Q1 numbers should be submitted by 4/10).
 
-## What it does
+## Athena ETL Overview
 
-Merges historical and new quarterly number data. Quarterly numbers are 3 metrics reported by sites: **total unique patients, total 30-day fills, and total patient encounters** per quarter. Sites must submit by the 10th day after each quarter ends.
+<p align="center">
+ <img src="https://github.com/Dispensary-of-Hope/athena-queries/blob/main/Athena%20ETL%20LucidChart/Quarterly_Numbers.png?raw=true" width="600">
+<b> 
+<p align="center">
+See more details in <a href="https://lucid.app/lucidchart/invitations/accept/inv_e47d9283-3b02-45b9-92c4-8784133cad51">Lucidchart</a> 
+</b><br>
+</p>
 
-Historical data comes from a static S3 file; new data comes from the AWS RDS database populated by the BigCommerce quarterly number app.
+## Tables & Views in Athena
+> [quarterly_historical](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Quarterly%20Numbers/2_Create%20Table/create_quarterly_historical.txt)
+> * Creates table of historical quarterly number utilization from S3 Bucket - **[s3://quarterlynumbershistorical/](https://s3.console.aws.amazon.com/s3/buckets/quarterlynumbershistorical?region=us-east-1&tab=objects)**.
+>
+>     * This is a static table that does not have a lambda update. 
+>
+>     * This table is formatted the same as [quarterly_numbers](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Quarterly%20Numbers/2_Create%20Table/1_prod_create_quarterly_numbers.txt) in order to merge historical and new data through a union query. 
+>
+> [quarterly_numbers](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Quarterly%20Numbers/2_Create%20Table/1_prod_create_quarterly_numbers.txt)
+> * Creates a table that references new data quarterly number data stored in the [AWS RDS](https://aws.amazon.com/rds/) database. This database is populated as sites enter in utilization through the quarterly number app in BigCommerce.
+>
+>     * This table is formatted the same as [quarterly_historical](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Quarterly%20Numbers/2_Create%20Table/create_quarterly_historical.txt) in order to merge historical and new data through a union query. 
+>
+> [quarterly_new](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Quarterly%20Numbers/2_Create%20Table/2_prod_create_quarterly_new.txt)
+> * Creates a table that merges [quarterly_historical](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Quarterly%20Numbers/2_Create%20Table/create_quarterly_historical.txt) and [quarterly_numbers](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Quarterly%20Numbers/2_Create%20Table/1_prod_create_quarterly_numbers.txt) to show both historical and new data.
+>
+> [view_quarterly_numbers](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Quarterly%20Numbers/2_Create%20Table/3_prod_view_quarterly_numbers.txt)
+> * Creates a view from [quarterly_new](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Quarterly%20Numbers/2_Create%20Table/2_prod_create_quarterly_new.txt) that pulls in company_id. 
 
-## Pipeline flow
+## Step Functions & Lambdas
+**Step function [Quarterly_Numbers_Production_Data_Refresh](https://console.aws.amazon.com/states/home?region=us-east-1#/statemachines/view/arn:aws:states:us-east-1:276910288805:stateMachine:Quarterly_Numbers_Production_Data_Refresh) runs in the order below:**
 
-```mermaid
-flowchart LR
-    subgraph Sources["📦 Sources"]
-        S0["AWS RDS (quarterly numbers DB)<br/><i>New quarterly submissions from sites</i>"]
-        S1["quarterly_historical<br/><i>Historical quarterly data (static)</i>"]
-        S2["sf_account<br/><i>company_id for BigCommerce auth</i>"]
-    end
-    subgraph Steps["⚡ Step Function"]
-        L0["1️⃣ DROP: quarterly_numbers"]
-        L1["2️⃣ CREATE: quarterly_numbers"]
-        L2["3️⃣ DROP: quarterly_new"]
-        L3["4️⃣ CREATE: quarterly_new"]
-        L4["5️⃣ CREATE: view_quarterly_numbers"]
-    end
-    subgraph Output["✅ Output"]
-        O0[["view_quarterly_numbers<br/>11 cols | 9 downstream"]]
-    end
-    subgraph Dashboards["📊 Dashboards"]
-        D0["AM Dashboard"]
-        D1["Customer Reports"]
-        D2["Donor Report"]
-        D3["NE_Customer_Reports"]
-        D4["Quarterly Number Review"]
-        D5["Supply Chain Dashboard"]
-        D99["+ 1 more"]
-    end
-    S0 & S1 & S2 --> L1
-    L0 --> L1
-    L1 --> L2
-    L2 --> L3
-    L3 --> L4
-    L4 --> O0
-    O0 --> D0
-    O0 --> D1
-    O0 --> D2
-    O0 --> D3
-    O0 --> D4
-    O0 --> D5
-    O0 --> D99
-    style L0 fill:#E53935,color:#fff,stroke:#B71C1C
-    style L1 fill:#1E88E5,color:#fff,stroke:#1565C0
-    style L2 fill:#E53935,color:#fff,stroke:#B71C1C
-    style L3 fill:#1E88E5,color:#fff,stroke:#1565C0
-    style L4 fill:#1E88E5,color:#fff,stroke:#1565C0
-    style O0 fill:#2E7D32,color:#fff,stroke:#1B5E20
-```
-
-## Reads from
-
-| Source | What it provides | Refreshed by |
-|---|---|---|
-| `AWS RDS (quarterly numbers DB)` | New quarterly submissions from sites | Real-time via BigCommerce app |
-| `quarterly_historical` | Historical quarterly data (static) | Static table — s3://quarterlynumbershistorical/ |
-| `sf_account` | company_id for BigCommerce auth | Salesforce pipeline (~22:30) |
-
-## Execution sequence
-
-| # | Lambda | What it does |
-|---|---|---|
-| 1 | [`refresh_drop_quarterly_numbers_production`](https://console.aws.amazon.com/lambda/home?region=us-east-1#/functions/refresh_drop_quarterly_numbers_production) | Drops quarterly_numbers |
-| 2 | [`refresh_create_quarterly_numbers_production`](https://console.aws.amazon.com/lambda/home?region=us-east-1#/functions/refresh_create_quarterly_numbers_production) | Recreates quarterly_numbers from RDS |
-| 3 | [`refresh_drop_quarterly_new_production`](https://console.aws.amazon.com/lambda/home?region=us-east-1#/functions/refresh_drop_quarterly_new_production) | Drops quarterly_new |
-| 4 | [`refresh_create_quarterly_new_production`](https://console.aws.amazon.com/lambda/home?region=us-east-1#/functions/refresh_create_quarterly_new_production) | Recreates quarterly_new (union of historical + new) |
-| 5 | [`refresh_create_view_quarterly_numbers_production`](https://console.aws.amazon.com/lambda/home?region=us-east-1#/functions/refresh_create_view_quarterly_numbers_production) | Creates view_quarterly_numbers with company_id |
-
-## What it creates
-
-| Object | Type | Columns | Purpose |
-|---|---|---|---|
-| `quarterly_numbers` | Table | 8 | New quarterly data from RDS database |
-| `quarterly_new` | Table | 8 | Union of quarterly_historical (static) + quarterly_numbers (new) |
-| `view_quarterly_numbers` | View | 11 | quarterly_new with company_id added for BigCommerce auth |
-
-## Downstream impact
-
-**Dashboards (7):** AM Dashboard, Customer Reports, Donor Report, NE_Customer_Reports, Quarterly Number Review, Supply Chain Dashboard, eHope Reports
-
-## ⚠️ Things you should know
-
-- quarterly_historical is a **static table** with no Lambda. It contains data formatted to match quarterly_numbers for the union.
-- Sites must submit by the 10th day after quarter end. Data may be incomplete for ~10 days after each quarter.
-- The RDS database is populated via the BigCommerce quarterly number app — not a direct Salesforce/Finale integration.
-
-## If something goes wrong
-
-### Quarterly numbers look wrong or incomplete
-
-1. Check CloudWatch → `refresh_create_quarterly_new_production` for errors
-2. Check if the RDS snapshot is current (the quarterly_numbers table reads from RDS)
-3. If numbers are incomplete, check whether sites have submitted — there's a ~10 day submission window after quarter end
-
-### ⚠️ Silent failure risk
-
-If the RDS database has stale data (BigCommerce app issue), the Lambda succeeds but quarterly numbers are incomplete.
-
----
-
-*Last verified: March 2026 | Owner: IT/Analytics/Informatics | Health report domain: Quarterly Numbers*
+> 1. [refresh_drop_quarterly_numbers_production](https://github.com/Dispensary-of-Hope/aws-lambdas/blob/419c83fe4f4bb1d4ac1c4d9ed82c840ffa739911/etl-lambdas/refresh_drop_quarterly_numbers.py)
+>    
+>    * Drops table [quarterly_numbers](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Quarterly%20Numbers/2_Create%20Table/1_prod_create_quarterly_numbers.txt)
+> 
+> 2. [refresh_create_quarterly_numbers_production](https://github.com/Dispensary-of-Hope/aws-lambdas/blob/419c83fe4f4bb1d4ac1c4d9ed82c840ffa739911/etl-lambdas/refresh_create_quarterly_numbers.py)
+>
+>    * Creates table [quarterly_numbers](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Quarterly%20Numbers/2_Create%20Table/1_prod_create_quarterly_numbers.txt)
+>
+> 3. [refresh_drop_quarterly_new_production](https://github.com/Dispensary-of-Hope/aws-lambdas/blob/419c83fe4f4bb1d4ac1c4d9ed82c840ffa739911/etl-lambdas/refresh_drop_quarterly_new.py)
+>
+>    * Drops table [quarterly_new](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Quarterly%20Numbers/2_Create%20Table/2_prod_create_quarterly_new.txt)
+>
+> 4. [refresh_create_quarterly_new_production](https://github.com/Dispensary-of-Hope/aws-lambdas/blob/419c83fe4f4bb1d4ac1c4d9ed82c840ffa739911/etl-lambdas/refresh_create_quarterly_new.py)
+>
+>    * Creates table [quarterly_new](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Quarterly%20Numbers/2_Create%20Table/2_prod_create_quarterly_new.txt)
+>
+> 5. [refresh_create_view_quarterly_numbers_production](https://github.com/Dispensary-of-Hope/aws-lambdas/blob/419c83fe4f4bb1d4ac1c4d9ed82c840ffa739911/etl-lambdas/refresh_create_view_quarterly_numbers.py)
+>
+>    * Creates view [view_quarterly_numbers](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Quarterly%20Numbers/2_Create%20Table/3_prod_view_quarterly_numbers.txt)
+>

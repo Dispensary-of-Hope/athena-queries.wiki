@@ -1,99 +1,42 @@
-# Pipeline: Customer Reports
+Views in this pipeline were used to create the customer reports. Company_id is used for user authentication in BigCommerce and must be included when showing site specific information. 
 
-> **Schedule:** Nightly at ~22:05 CT (views recreated by dashboard Lambda)  
-> **EventBridge Rule:** `Part of nightly Athena chain`  
-> **Step Function:** [`None (single Lambda)`](https://console.aws.amazon.com/states/home?region=us-east-1#/statemachines/view/arn:aws:states:us-east-1:276910288805:stateMachine:None)  
-> **Blast Radius:** 0 downstream views → 3 production dashboards  
+## Athena ERD & ETL Pipeline Overview
+<p align="center">
+See more details in <a href="https://lucid.app/lucidchart/invitations/accept/inv_e47d9283-3b02-45b9-92c4-8784133cad51">Lucidchart</a> 
+</b><br>
+</p>
+<p align="center">
+<img src="https://github.com/Dispensary-of-Hope/athena-queries/blob/main/Athena%20ETL%20LucidChart/Customer_Reports.png?raw=true" width="700">
+ <img src="https://github.com/Dispensary-of-Hope/athena-queries/blob/main/Athena%20ETL%20LucidChart/Customer_reports_ERD.png?raw=true" width=700">
 
-## What it does
+ 
 
-Creates views for customer-facing reports embedded in BigCommerce. `company_id` is required for user authentication — each site only sees their own data.
 
-These are all **views** that read from tables built by other pipelines. The Lambda recreates them to pick up any SQL changes.
+## Views in Athena
+> [view_available_inventory](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Customer%20Report%20Pipeline/view_available_inventory.txt)
+> * Creates table from [view_inventory_master](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Finale%20Inventory%20Pipeline/2_Create%20Table/3_create_view_inventory_master_8.16.21.txt) showing the quantity available to order for each NDC11.
+> 
+> [view_customer_dashboard](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Customer%20Report%20Pipeline/view_customer_dashboard.txt)
+> * Creates table from [orders_with_companyid](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Sales%20Orders%202015%20to%20Present/2_Create%20Table/2_orders_with_companyid.txt) showing account specific product utilization.
+>
+> [view_ehope_dashboard](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Customer%20Report%20Pipeline/view_ehope_dashboard.txt)
+> * Creates table from [orders_with_companyid](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Sales%20Orders%202015%20to%20Present/2_Create%20Table/2_orders_with_companyid.txt) and [quarterly_new](https://github.com/Dispensary-of-Hope/athena-queries/blob/7e981df4965ded2b6bb8ac617307a6dda97b030a/Quarterly%20Numbers/2_Create%20Table/2_prod_create_quarterly_new.txt) that compares monthly WAC value to quarterly number utilization.
+>
+> [view_insulin_donation_order](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Customer%20Report%20Pipeline/view_insulin_donation_order.txt)
+> * Creates table from [orders_with_companyid](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Sales%20Orders%202015%20to%20Present/2_Create%20Table/2_orders_with_companyid.txt) showing insulin utilization per account.
+>
+>     * The insulin True/False field was used to filter to only insulin products.
+>
+> [view_orders_by_date](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Customer%20Report%20Pipeline/view_orders_by_date.txt)
+> * Creates table from [orders_with_companyid](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Sales%20Orders%202015%20to%20Present/2_Create%20Table/2_orders_with_companyid.txt) showing the number of NDCs each site ordered by date.
+>
+> [view_short_dated_medication](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Customer%20Report%20Pipeline/view_short_dated_medication.txt)
+> * Creates table from [view_inventory_master](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Finale%20Inventory%20Pipeline/2_Create%20Table/3_create_view_inventory_master_8.16.21.txt) showing products that are in stock with expiration dates between 60 and 120 days. 
+>
+> [view_summary_by_drug_report](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Customer%20Report%20Pipeline/view_summary_by_drug_report.txt)
+> * Creates table from [orders_with_companyid](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/Sales%20Orders%202015%20to%20Present/2_Create%20Table/2_orders_with_companyid.txt) showing product utilization by NDC and account. 
 
-## Pipeline flow
+## Lambdas
+> [refresh_create_dashboard_views_production](https://github.com/Dispensary-of-Hope/aws-lambdas/blob/419c83fe4f4bb1d4ac1c4d9ed82c840ffa739911/etl-lambdas/refresh_create_dashboard_views.py)
+> * Creates or replaces all views listed above. 
 
-```mermaid
-flowchart LR
-    subgraph Sources["📦 Sources"]
-        S0["view_inventory_master<br/><i>Current inventory for availability</i>"]
-        S1["orders_with_companyid<br/><i>Distribution history with auth</i>"]
-        S2["quarterly_new<br/><i>Quarterly utilization data</i>"]
-    end
-    subgraph Steps["⚡ Step Function"]
-        L0["1️⃣ CREATE: dashboard_views"]
-    end
-    subgraph Output["✅ Output"]
-        O0[["view_available_inventory<br/>12 cols | 0 downstream"]]
-        O1[["view_customer_dashboard<br/>24 cols | 1 downstream"]]
-        O2[["view_ehope_dashboard<br/>16 cols | 0 downstream"]]
-        O3[["view_insulin_donation_order<br/>15 cols | 0 downstream"]]
-        O4[["view_short_dated_medication<br/>7 cols | 0 downstream"]]
-    end
-    subgraph Dashboards["📊 Dashboards"]
-        D0["AM Dashboard"]
-        D1["Customer Reports"]
-        D2["NE_Customer_Reports"]
-    end
-    S0 & S1 & S2 --> L0
-    L0 --> O0 & O1 & O2 & O3 & O4
-    O4 --> D0
-    O4 --> D1
-    O4 --> D2
-    style L0 fill:#1E88E5,color:#fff,stroke:#1565C0
-    style O0 fill:#2E7D32,color:#fff,stroke:#1B5E20
-    style O1 fill:#2E7D32,color:#fff,stroke:#1B5E20
-    style O2 fill:#2E7D32,color:#fff,stroke:#1B5E20
-    style O3 fill:#2E7D32,color:#fff,stroke:#1B5E20
-    style O4 fill:#2E7D32,color:#fff,stroke:#1B5E20
-```
-
-## Reads from
-
-| Source | What it provides | Refreshed by |
-|---|---|---|
-| `view_inventory_master` | Current inventory for availability | Inventory Master pipeline (~22:47) |
-| `orders_with_companyid` | Distribution history with auth | Sales Orders pipeline (~22:40) |
-| `quarterly_new` | Quarterly utilization data | Quarterly Numbers pipeline (~20:05) |
-
-## Execution sequence
-
-| # | Lambda | What it does |
-|---|---|---|
-| 1 | [`refresh_create_dashboard_views_production`](https://console.aws.amazon.com/lambda/home?region=us-east-1#/functions/refresh_create_dashboard_views_production) | Creates or replaces all 7 customer report views |
-
-## What it creates
-
-| Object | Type | Columns | Purpose |
-|---|---|---|---|
-| `view_available_inventory` | View | 12 | NDC-level available quantities from view_inventory_master |
-| `view_customer_dashboard` | View | 24 | Site-specific product utilization from orders_with_companyid |
-| `view_ehope_dashboard` | View | 16 | Monthly WAC vs quarterly utilization comparison |
-| `view_insulin_donation_order` | View | 15 | Insulin utilization per account |
-| `view_short_dated_medication` | View | 7 | Products expiring in 60–120 days |
-
-## Downstream impact
-
-**Dashboards (3):** AM Dashboard, Customer Reports, NE_Customer_Reports
-
-## ⚠️ Things you should know
-
-- All views include `company_id` for BigCommerce row-level security. Without it, users see all sites.
-- view_short_dated_medication filters to 60–120 day expiration window. Products outside this range are excluded.
-- view_insulin_donation_order filters on the `insulin` True/False field.
-
-## If something goes wrong
-
-### Customer report shows wrong data or no data for a site
-
-1. Check if company_id matches the site's BigCommerce account
-2. Check upstream pipelines: Inventory Master (~22:47) and Sales Orders (~22:40)
-3. If insulin data is wrong, check the `insulin` field in orders_with_companyid
-
-### ⚠️ Silent failure risk
-
-Views are only as fresh as their upstream tables. If Inventory Master or Sales Orders fail, these views return stale data with no error.
-
----
-
-*Last verified: March 2026 | Owner: IT/Analytics/Informatics | Health report domain: Customer Reports*

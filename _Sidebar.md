@@ -1,23 +1,16 @@
-[Home](Home)
+[Home](https://github.com/Dispensary-of-Hope/athena-queries/wiki/Home)
 
-#### Nightly Athena Chain
-1. [Quarterly Numbers](Quarterly-Numbers)
-2. [NE & AM Reports](NE-and-AM-Reports)
-3. [Salesforce](Salesforce)
-4. [All Orders 2017+](All-Orders-2017-to-Present)
-5. [Sales Orders 2015+](Sales-Orders-2015-to-Present)
-6. [Inventory Master](Finale-Inventory)
-7. [Supply Chain / Donors](Supply-Chain)
-8. [Distribution](Distribution)
-9. [Customer Reports](Customer-Reports)
-
-#### Other Pipelines
-10. [Elsevier GSDD](Elsevier-GSD)
-11. [IQVIA Target List](IQVIA-Target-List-Primary)
-12. [Allocation DynamoDB](Pipeline-Allocation-DynamoDB)
-13. [DSCSA Tracelink](Pipeline-DSCSA)
-14. [IT & Analytics](IT-and-Analytics)
-
-#### Reference
-- [Pipeline Template](_TEMPLATE)
-- [BundleB2B (legacy)](BundleB2B-Orders-and-Products)
+#### Athena ETL Pipelines
+1. [Sales Orders 2015 to Present](https://github.com/Dispensary-of-Hope/athena-queries/wiki/Sales-Orders-2015-to-Present)
+2. [All Orders 2017 to Present](https://github.com/Dispensary-of-Hope/athena-queries/wiki/All-Orders-2017-to-Present)
+3. [BundleB2B Orders and Products](https://github.com/Dispensary-of-Hope/athena-queries/wiki/BundleB2B-Orders-and-Products)
+4. [Finale Inventory](https://github.com/Dispensary-of-Hope/athena-queries/wiki/Finale-Inventory)
+5. [IQVIA Target List Primary](https://github.com/Dispensary-of-Hope/athena-queries/wiki/IQVIA-Target-List-Primary)
+6. [Elsevier GSD](https://github.com/Dispensary-of-Hope/athena-queries/wiki/Elsevier-GSD)
+7. [Quarterly Numbers](https://github.com/Dispensary-of-Hope/athena-queries/wiki/Quarterly-Numbers)
+8. [Salesforce](https://github.com/Dispensary-of-Hope/athena-queries/wiki/Salesforce)
+9. [Customer Reports](https://github.com/Dispensary-of-Hope/athena-queries/wiki/Customer-Reports)
+10. [Supply Chain](https://github.com/Dispensary-of-Hope/athena-queries/wiki/Supply-Chain)
+11. [NE and AM Reports](https://github.com/Dispensary-of-Hope/athena-queries/wiki/NE-and-AM-Reports)
+12. [Distribution](https://github.com/Dispensary-of-Hope/athena-queries/wiki/Distribution)
+13. [IT and Analytics](https://github.com/Dispensary-of-Hope/athena-queries/wiki/IT-and-Analytics)
