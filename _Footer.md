@@ -1,1 +1,2 @@
-[Back to Home Page](https://github.com/Dispensary-of-Hope/athena-queries/wiki/Home)
+---
+[Back to Home](Home) · [Pipeline Template](_TEMPLATE) · [Health Report](GOOGLE_SHEET_LINK_HERE)

@@ -1,50 +1,103 @@
-Tables in this pipeline show **both distribution/sales and receiving/purchase orders** on or after 1/1/2017. Fields listed in these tables after 'insulin' are historical reference values and **are not included** in the new data. These fields will eventually be removed once no longer needed for reference.
+# Pipeline: All Orders 2017 to Present
 
-## Athena ETL Overview
+> **Schedule:** Nightly at ~22:35 CT  
+> **EventBridge Rule:** `Part of nightly Athena chain`  
+> **Step Function:** [`Refresh_Finale_Orders_Production`](https://console.aws.amazon.com/states/home?region=us-east-1#/statemachines/view/arn:aws:states:us-east-1:276910288805:stateMachine:Refresh_Finale_Orders_Production)  
+> **Blast Radius:** 16 downstream views → 11 production dashboards  
 
-<p align="center">
- <img src="https://github.com/Dispensary-of-Hope/athena-queries/blob/main/Athena%20ETL%20LucidChart/All_Orders_2017_to_Present.png?raw=true" width="600">
-<b> 
-<p align="center">
-See more details in <a href="https://lucid.app/lucidchart/invitations/accept/inv_e47d9283-3b02-45b9-92c4-8784133cad51">Lucidchart</a> 
-</b><br>
-</p>
+## What it does
 
-## Tables & Views in Athena
+Creates tables showing **both distribution/sales AND receiving/purchase orders** on or after 1/1/2017. This is the complete order history — used when you need both sides of the transaction.
 
-> [orders_historical_finale](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/All%20Orders%202017%20to%20Present%20Pipeline/2_Create%20Table/1_create_orders_historical_finale.txt)
->
-> * Creates table that merges historical files with a finale export **showing both distribution/sales and receiving/purchase orders** on or after 1/1/2017.
->
->    * The finale export and historical files that create this table can be found in the S3 bucket - **[s3://finale-reports-bucket-prod/Finale Overwrite/](https://s3.console.aws.amazon.com/s3/buckets/finale-reports-bucket-prod?prefix=Finale%20Overwrite/&region=us-east-1)**. 
->
->    * [Apache Hive OpenCSVSerDe](https://docs.aws.amazon.com/athena/latest/ug/csv-serde.html) was used to merge and parse the files in the S3 bucket and is part of the create table query in Athena. _All field types must be listed as strings when creating a table using [OpenCSVSerDe](https://docs.aws.amazon.com/athena/latest/ug/serde-about.html)._ 
->
-> [orders_historical_finale_date](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/All%20Orders%202017%20to%20Present%20Pipeline/2_Create%20Table/2_create_orders_historical_finale_date.txt)
->
-> * Creates table from [orders_historical_finale](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/All%20Orders%202017%20to%20Present%20Pipeline/2_Create%20Table/1_create_orders_historical_finale.txt) that formats ship_date, receive_date, and expire_dt into strings that are able to be converted to timestamps.
->
-> [orders_historical_finale_timestamp](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/All%20Orders%202017%20to%20Present%20Pipeline/2_Create%20Table/3_create_orders_historical_finale_timestamp.txt)
->
-> * Creates table from [orders_historical_finale_date](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/All%20Orders%202017%20to%20Present%20Pipeline/2_Create%20Table/2_create_orders_historical_finale_date.txt) that casts ship_date, receive_date, and expire_dt to timestamps.
->
->[view_orders_finale_historical](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/All%20Orders%202017%20to%20Present%20Pipeline/2_Create%20Table/4_view_orders_finale_historical.txt)
->
-> * Creates view from [orders_historical_finale_timestamp](https://github.com/Dispensary-of-Hope/athena-queries/blob/205157ed77a42d5fd4acee3faf67b85e348595a2/All%20Orders%202017%20to%20Present%20Pipeline/2_Create%20Table/3_create_orders_historical_finale_timestamp.txt) for reference and casts total_units to bigint
->
+Three intermediate tables progressively type-cast from raw strings to proper timestamps (required by OpenCSVSerDe).
 
+## Pipeline flow
 
-## Step Functions & Lambdas
+```mermaid
+flowchart LR
+    subgraph Sources["📦 Sources"]
+        S0["Finale Overwrite export<br/><i>s3://finale-reports-bucket-prod/Finale O</i>"]
+    end
+    subgraph Steps["⚡ Step Function"]
+        L0["1️⃣ DROP: finale_orders"]
+        L1["2️⃣ CREATE: finale_orders_tables"]
+        L2["3️⃣ CREATE: finale_orders_view"]
+    end
+    subgraph Output["✅ Output"]
+        O0[["view_orders_finale_historical<br/>20 cols | 0 downstream"]]
+    end
+    subgraph Dashboards["📊 Dashboards"]
+        D0["Charitable Formulary"]
+        D1["Customer Reports"]
+        D2["Destruction of Drugs"]
+        D3["DoH Dashboard"]
+        D4["NE Exec Dashboard"]
+        D5["NE_Customer_Reports"]
+        D99["+ 2 more"]
+    end
+    S0 --> L1
+    L0 --> L1
+    L1 --> L2
+    L2 --> O0
+    O0 --> D0
+    O0 --> D1
+    O0 --> D2
+    O0 --> D3
+    O0 --> D4
+    O0 --> D5
+    O0 --> D99
+    style L0 fill:#E53935,color:#fff,stroke:#B71C1C
+    style L1 fill:#1E88E5,color:#fff,stroke:#1565C0
+    style L2 fill:#1E88E5,color:#fff,stroke:#1565C0
+    style O0 fill:#2E7D32,color:#fff,stroke:#1B5E20
+```
 
-**Step function [Refresh_Finale_Orders_Production](https://console.aws.amazon.com/states/home?region=us-east-1#/statemachines/view/arn:aws:states:us-east-1:276910288805:stateMachine:Refresh_Finale_Orders_Production) runs in the order below:**
+## Reads from
 
-> 1.  [refresh_drop_finale_orders_production](https://github.com/Dispensary-of-Hope/aws-lambdas/blob/419c83fe4f4bb1d4ac1c4d9ed82c840ffa739911/etl-lambdas/refresh_drop_finale_orders.py)
->
->     * Drops all tables listed above 
->
-> 2.  [refresh_create_finale_orders_tables_production](https://github.com/Dispensary-of-Hope/aws-lambdas/blob/419c83fe4f4bb1d4ac1c4d9ed82c840ffa739911/etl-lambdas/refresh_create_finale_orders_table.py)
->     * Creates all tables listed above
->
-> 3.  [refresh_create_finale_orders_view_production](https://github.com/Dispensary-of-Hope/aws-lambdas/blob/419c83fe4f4bb1d4ac1c4d9ed82c840ffa739911/etl-lambdas/refresh_create_finale_orders_view.py)
->     * Creates or replaces all views listed above
->
+| Source | What it provides | Refreshed by |
+|---|---|---|
+| `Finale Overwrite export` | s3://finale-reports-bucket-prod/Finale Overwrite/ | Finale nightly export |
+
+## Execution sequence
+
+| # | Lambda | What it does |
+|---|---|---|
+| 1 | [`refresh_drop_finale_orders_production`](https://console.aws.amazon.com/lambda/home?region=us-east-1#/functions/refresh_drop_finale_orders_production) | Drops all 3 tables and 1 view |
+| 2 | [`refresh_create_finale_orders_tables_production`](https://console.aws.amazon.com/lambda/home?region=us-east-1#/functions/refresh_create_finale_orders_tables_production) | Recreates tables with progressive type-casting (string → formatted date → timestamp) |
+| 3 | [`refresh_create_finale_orders_view_production`](https://console.aws.amazon.com/lambda/home?region=us-east-1#/functions/refresh_create_finale_orders_view_production) | Creates view_orders_finale_historical with total_units as bigint |
+
+## What it creates
+
+| Object | Type | Columns | Purpose |
+|---|---|---|---|
+| `orders_historical_finale` | Table | 21 | Raw orders — all strings via OpenCSVSerDe |
+| `orders_historical_finale_date` | Table | 21 | Date fields reformatted for timestamp casting |
+| `orders_historical_finale_timestamp` | Table | 21 | Proper timestamps. This is the table most views reference. |
+| `view_orders_finale_historical` | View | 20 | Reference view with total_units as bigint |
+
+## Downstream impact
+
+**Dashboards (11):** Charitable Formulary, Customer Reports, Destruction of Drugs, DoH Dashboard, NE Exec Dashboard, NE_Customer_Reports, Pam's Dashboard, Pharmacy Services Dashboard, Product Data, Quarterly Number Review, Supply Chain Dashboard
+
+## ⚠️ Things you should know
+
+- Includes BOTH sales/distribution AND purchase/receiving orders. Filter on `type` to distinguish.
+- Three intermediate tables exist because OpenCSVSerDe forces all fields to strings. Progressive casting is required.
+- Fields after `insulin` are legacy — not populated in new data.
+- `orders_historical_finale_timestamp` is the table most downstream views reference — not the raw table.
+
+## If something goes wrong
+
+### Order history is missing or dates look wrong
+
+1. Check CloudWatch → `refresh_create_finale_orders_tables_production`
+2. Check S3: `s3://finale-reports-bucket-prod/Finale Overwrite/`
+3. Date casting failures usually mean malformed dates in the Finale export
+
+### ⚠️ Silent failure risk
+
+Same as Sales Orders — stale Finale file produces successful rebuild with old data.
+
+---
+
+*Last verified: March 2026 | Owner: IT/Analytics/Informatics | Health report domain: Finale / Orders*
